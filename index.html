@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FDF8F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#201B17" media="(prefers-color-scheme: dark)">
 <title>내 방 & 위시</title>
 <style>
@@ -834,7 +834,7 @@
 <meta name="apple-mobile-web-app-title" content="내 방 위시">
 <link rel="apple-touch-icon" href="icon-home.png?v=2">
 <style id="font-unify-v1">:root{--font-body:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--font-title:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}*,*::before,*::after{font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important}body{font-weight:400;letter-spacing:-.01em}h1,h2,h3,h4,strong,b{font-weight:800}button{font-weight:700}small,.hint,.desc,.sub,.meta{font-weight:400}</style></head>
-<body data-theme="usagi">
+<body data-theme="usagi" data-season="winter">
 <div class="wrap">
 
   <div class="charbar" id="charBar">
@@ -6620,6 +6620,25 @@ body[data-season="spring"]{--paper:#26181e;--paper-2:#332029;--card:#2d1e25;--li
 body[data-season="summer"]{--paper:#142420;--paper-2:#1c322b;--card:#192b25;--line:#2b4a3f;--ink:#e6f4ee;--ink-soft:#a3c4b7;--ink-faint:#78998b;--coral:#67c2a6;--coral-soft:#213e34;--coral-deep:#93d6c0;--bg:#142420;--gyaru-bg:#1a2f29}
 body[data-season="autumn"]{--paper:#251c13;--paper-2:#322619;--card:#2c2117;--line:#4a3a28;--ink:#f7ecdc;--ink-soft:#c4ab8d;--ink-faint:#9a8468;--coral:#cfa06d;--coral-soft:#3d2f1e;--coral-deep:#e4c08f;--bg:#251c13;--gyaru-bg:#2e2318}
 body[data-season="winter"]{--paper:#16202c;--paper-2:#1f2d3d;--card:#1b2836;--line:#2e4359;--ink:#e8f1fa;--ink-soft:#a7bdd1;--ink-faint:#7c93a9;--coral:#7fb0de;--coral-soft:#24384d;--coral-deep:#a8c9ec;--bg:#16202c;--gyaru-bg:#1c2a3a}
+}
+</style>
+<style id="ppongsongi-bg-colors-v3">
+/* ppongsongi-bg-colors-v3: 배경이 옛 우사기 노란색으로 남던 문제 수정.
+   gyaru-usagi-fix-v1의 body[data-gyaru][data-theme="usagi"] 규칙이
+   --gyaru-bg:#fff4c2를 높은 우선순위로 잡고 있어 계절 팔레트(v2)를 덮었음.
+   계절별로 더 높은 우선순위로 배경색을 직접 지정함. */
+html{background:#eef4fb}
+body[data-theme][data-season],body[data-theme]{background-color:var(--paper)!important;background-image:radial-gradient(120% 60% at 100% 0%,var(--paper-2) 0%,transparent 55%)!important;background-attachment:fixed!important}
+body[data-gyaru="true"][data-theme][data-season="spring"]{--gyaru-bg:#fbe7ee;background-color:#fbe7ee!important}
+body[data-gyaru="true"][data-theme][data-season="summer"]{--gyaru-bg:#e2f3ec;background-color:#e2f3ec!important}
+body[data-gyaru="true"][data-theme][data-season="autumn"]{--gyaru-bg:#f5ead8;background-color:#f5ead8!important}
+body[data-gyaru="true"][data-theme][data-season="winter"],body[data-gyaru="true"][data-theme]{--gyaru-bg:#e3eef9;background-color:#e3eef9!important}
+@media (prefers-color-scheme:dark){
+html{background:#16202c}
+body[data-gyaru="true"][data-theme][data-season="spring"]{--gyaru-bg:#2f1f27;background-color:#2f1f27!important}
+body[data-gyaru="true"][data-theme][data-season="summer"]{--gyaru-bg:#1a2f29;background-color:#1a2f29!important}
+body[data-gyaru="true"][data-theme][data-season="autumn"]{--gyaru-bg:#2e2318;background-color:#2e2318!important}
+body[data-gyaru="true"][data-theme][data-season="winter"],body[data-gyaru="true"][data-theme]{--gyaru-bg:#1c2a3a;background-color:#1c2a3a!important}
 }
 </style>
 <script id="ppongsongi-v1-js">
