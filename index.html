@@ -6714,5 +6714,42 @@ buildSeasons();
 render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QUOTES[0]);
 })();
 </script>
+<style id="wardrobe-tap-v1">
+/* wardrobe-tap-v1: 옷 카드 전체를 누르면 바로 입혀져요. 별도 입히기 버튼은 숨기고, 입은 옷은 체크 표시로 구분해요. 포인트 구매 버튼만 그대로 둬요. */
+#oGrid .ocard,#wardrobeHost .wcard,#outfitGrid .shop-card,#shopGrid .shop-card{cursor:pointer;position:relative}
+#oGrid .ocard:active,#wardrobeHost .wcard:active,#outfitGrid .shop-card:active,#shopGrid .shop-card:active{transform:scale(.98)}
+#oGrid .ocard button[data-outfit],#wardrobeHost .wcard .wact,#outfitGrid .shop-card button[data-equip-outfit],#outfitGrid .shop-card button[data-unequip-outfit],#shopGrid .shop-card button[data-equip],#shopGrid .shop-card button[data-unequip]{display:none!important}
+#oGrid .ocard.on,#wardrobeHost .wcard.on{border-color:var(--coral-deep,var(--peach-deep,#d96b8c))!important;box-shadow:0 0 0 2px var(--coral-soft,rgba(217,107,140,.18)) inset}
+#outfitGrid .shop-card:has(button[data-unequip-outfit]),#shopGrid .shop-card:has(button[data-unequip]){border-color:var(--accent,#d96b8c)!important;box-shadow:0 0 0 2px var(--accent-soft,rgba(217,107,140,.18)) inset}
+#oGrid .ocard.on::after,#wardrobeHost .wcard.on::after,#outfitGrid .shop-card:has(button[data-unequip-outfit])::after,#shopGrid .shop-card:has(button[data-unequip])::after{content:"\2713  입고 있음";position:absolute;top:6px;right:6px;z-index:2;background:var(--coral-deep,var(--peach-deep,var(--accent,#d96b8c)));color:#fff;font-size:10.5px;font-weight:700;line-height:1.4;padding:2px 8px;border-radius:999px;pointer-events:none}
+.ppong-cell{position:relative}
+.ppong-cell.on::after{content:"\2713";position:absolute;top:5px;right:5px;z-index:2;width:20px;height:20px;display:grid;place-items:center;background:var(--coral-deep,#d96b8c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;pointer-events:none}
+</style>
+<script id="wardrobe-tap-v1-js">
+(function(){
+  function closeWardrobe(){
+    var v=document.getElementById('oVeil');
+    if(v) v.classList.remove('show');
+    var w=document.getElementById('sheetwrap');
+    var c=document.getElementById('sheetClose');
+    if(c&&w&&w.classList.contains('open')) c.click();
+  }
+  document.addEventListener('click',function(e){
+    if(!e.isTrusted||!e.target||!e.target.closest) return;
+    if(e.target.closest('button[data-buy-outfit],button[data-buy]')) return;
+    var card=e.target.closest('#oGrid .ocard,#wardrobeHost .wcard,#outfitGrid .shop-card,#shopGrid .shop-card');
+    if(card){
+      var btn=card.querySelector('button[data-outfit],button.wact,button[data-equip-outfit],button[data-unequip-outfit],button[data-equip],button[data-unequip]');
+      if(btn){
+        e.preventDefault();
+        btn.click();
+        if(card.closest('#oGrid,#wardrobeHost')) closeWardrobe();
+      }
+      return;
+    }
+    if(e.target.closest('#oGrid .ppong-cell')) setTimeout(closeWardrobe,0);
+  },true);
+})();
+</script>
 </body>
 </html>
