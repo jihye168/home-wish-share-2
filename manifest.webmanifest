@@ -1,6 +1,6 @@
 {
-  "name": "내 방 & 위시",
-  "short_name": "뽀송이의 방",
+  "name": "내 집 도감",
+  "short_name": "내 집 도감",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
