@@ -911,7 +911,7 @@
   <div class="charbar" id="charBar">
     <button class="wardrobe-btn" id="wardrobeBtn" type="button" aria-label="옷장 열기">🎀 옷장</button>
     <button class="char-current" id="charCurrentBtn" type="button" aria-label="계절 바꾸기">❄️ 겨울 뽀송이 ▾</button>
-    <div class="char-list" id="charList" style="display:none" role="group" aria-label="캐릭터 선택">
+    <div class="char-list" id="charList" style="display:none" role="group" aria-label="계절 선택">
       <button class="char-pick" data-season-pick="spring" type="button">🌸 봄</button>
       <button class="char-pick" data-season-pick="summer" type="button">🌿 여름</button>
       <button class="char-pick" data-season-pick="autumn" type="button">🍂 가을</button>
@@ -926,7 +926,7 @@
     <div class="hero-txt">
       <p class="eyebrow" id="heroEyebrow">우리 집 팬트리</p>
       <h1>내 집 도감</h1>
-      <button class="bubble" id="mascotMsg" type="button" aria-hidden="true" tabindex="-1"></button>
+      <button class="bubble" id="mascotMsg" type="button" aria-label="뽀송이 멘트 바꾸기"></button>
     </div>
   </header>
 
@@ -3264,7 +3264,7 @@
     html +=   '<div class="row1">' + selCheckHtml('home', it);
     html +=     '<div class="zone-tag" style="--tint:' + tint + '">' + (it.photo ? '<img src="' + esc(it.photo) + '" alt="" loading="lazy" decoding="async">' : (HOME_CAT_EMOJI[it.category] || z.emoji)) + '</div>';
     html +=     '<div class="itxt">';
-    html +=       '<h3 class="iname">' + esc(it.name) + '</h3>';
+    html +=       '<h3 class="iname">' + esc(it.name) + '</h3><span class="card-more-hint">눌러서 자세히 보기</span>';
     html +=       '<div class="badges">';
     html +=         '<span class="pill cat">' + esc(it.category || '기타') + '</span>';
     if(it.brand) html += '<span class="pill brand">🏷️ ' + esc(it.brand) + '</span>';
@@ -3508,7 +3508,7 @@
     if(wmeta) html += '<p class="wmemo">' + esc(wmeta) + '</p>';
     html +=     '<div class="wprice">'
               + (it.price > 0 ? '<span class="price">' + won(it.price) + '</span>' : '<span class="price zero">가격 미정</span>')
-              + sparks(it.interest) + '</div>';
+              + sparks(it.interest) + '</div><span class="card-more-hint">눌러서 자세히 보기</span>';
     var ph = normalizePriceHistory(it.priceHistory);
     if(ph.length){
       html += '<p class="price-hist">' + priceChangeText(ph[ph.length - 1])
@@ -6915,6 +6915,85 @@ body[data-gyaru="true"][data-theme][data-season="winter"],body[data-gyaru="true"
 .ppong-cell{position:relative}
 .ppong-cell.on::after{content:"\2713";position:absolute;top:5px;right:5px;z-index:2;width:20px;height:20px;display:grid;place-items:center;background:var(--coral-deep,#d96b8c);color:#fff;font-size:12px;font-weight:800;border-radius:999px;pointer-events:none}
 
+/* ppong-top-clean-v111: 다른 앱처럼 옷장·계절(캐릭터 자리)·설정만 상단에,
+   내 방·위시·화장대 탭은 하단 탭바로. 버튼 최소화·여백 정리. */
+.wrap{padding-top:12px!important}
+.charbar{gap:8px!important;margin:0 0 12px!important;padding-top:10px!important;padding-bottom:6px!important;flex-wrap:nowrap!important}
+#charBar #compactToggle{display:none!important}
+.charbar .wardrobe-btn,.charbar .char-current,.charbar .compact-btn{
+  min-height:38px!important;padding:8px 12px!important;font-size:13px!important;
+  box-shadow:none!important;white-space:nowrap!important}
+.charbar .char-current{flex:1 1 auto!important;min-width:0!important}
+#charList{flex:1 1 auto!important;min-width:0!important;flex-wrap:nowrap!important;gap:5px!important}
+#charList.ppong-seasons.open{display:flex!important}
+#charList .char-pick{flex:1 1 0!important;min-width:0!important;padding:8px 2px!important;
+  font-size:12.5px!important;min-height:38px!important;box-shadow:none!important}
+.hero{min-height:156px!important;padding:18px!important;gap:14px!important;margin:0!important}
+.hero .mascot{width:120px!important;height:120px!important;flex:none!important}
+.hero .eyebrow{display:none!important}
+.hero h1{font-size:22px!important;margin:0 0 8px!important}
+.hero .bubble{font-size:13px!important;line-height:1.5!important;padding:8px 11px!important;border-radius:12px!important}
+.guide-card{margin:12px 0 2px!important;padding:16px!important}
+.dup-tools{margin:10px 0 2px!important;gap:6px!important;flex-wrap:wrap!important}
+.dup-tool-btn{min-height:34px!important;padding:6px 12px!important;font-size:12.5px!important;box-shadow:none!important}
+.stats{margin-top:10px!important}
+/* 하단 탭바 (공유앱1과 같은 방식) */
+.modewrap{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:60;
+  margin:0!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
+  background:var(--paper)!important;border-top:1px solid var(--line)}
+.mode-switch{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important;
+  max-width:640px;margin:0 auto}
+.mode-btn{flex-direction:column!important;justify-content:center!important;align-items:center!important;
+  gap:2px!important;padding:6px 4px!important;border-radius:14px!important;box-shadow:none!important}
+.mode-emoji{width:auto!important;height:auto!important;font-size:18px!important;line-height:1.2!important;
+  background:transparent!important;border:none!important;border-radius:0!important}
+.mode-txt{flex:none!important}
+.mode-txt b{font-size:12px!important;line-height:1.2!important}
+.mode-txt small,.mode-handle{display:none!important}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+.toast{bottom:calc(148px + env(safe-area-inset-bottom))!important}
+@media (max-width:380px){
+  .hero .mascot{width:104px!important;height:104px!important}
+  .hero{padding:12px!important;gap:10px!important}
+  .charbar .wardrobe-btn,.charbar .compact-btn{padding:8px 9px!important}
+}
+/* ppong-same-as-personal-v111: 개인앱 내 집 도감 v67 화면 단순화 이식
+   검색+카테고리 크게, 카드 사진·이름·가격만 보이고 눌러서 펼침, 아래 탭바 */
+#hq,#wq{font-size:16px!important;padding:14px 16px!important;border-radius:16px!important}
+#homeCats .chip,#wishCats .chip{font-size:15px!important;padding:11px 16px!important;border-radius:999px!important}
+.item .badges,.item .detail-line,.item .bag-check,.item .memo,.item .row2,.item .icon-btn.cart{display:none!important}
+.item.expanded .badges,.item.expanded .detail-line,.item.expanded .bag-check,.item.expanded .memo{display:block!important}
+.item.expanded .badges{display:flex!important}
+.item.expanded .row2{display:flex!important}
+.item.expanded .icon-btn.cart{display:inline-flex!important}
+.item{cursor:pointer}
+.item .iname{font-size:17px!important}
+.wcard .wtop,.wcard .wmemo,.wcard .wreason,.wcard .price-hist,.wcard .linkrow,.wcard .wstrow,.wcard .wacts{display:none!important}
+.wcard.expanded .wtop,.wcard.expanded .wreason,.wcard.expanded .price-hist,.wcard.expanded .linkrow{display:block!important}
+.wcard.expanded .wmemo{display:block!important}
+.wcard.expanded .wstrow,.wcard.expanded .wacts{display:flex!important}
+.wcard{cursor:pointer}
+.wcard .wname{font-size:17px!important}
+.card-more-hint{display:block;font-size:12.5px;opacity:.65;margin-top:4px}
+.item.expanded .card-more-hint,.wcard.expanded .card-more-hint{display:none}
+.clean-search{flex:1 1 auto!important;width:100%!important}
+.clean-search .clean-search-toggle{display:none!important}
+.clean-search:not(.open) input{width:auto!important;min-width:0!important;opacity:1!important;padding:14px 16px!important;pointer-events:auto!important;flex:1 1 auto!important}
+.wcard .wprice{display:block!important}
+/* 시트·토스트 층위도 개인앱과 동일하게 (하단 탭바 위) */
+.veil{z-index:100!important}
+#confirmVeil{z-index:110!important}
+.toast{z-index:120!important}
+/* 옷장 칸도 개인앱 옷 카드와 같은 모양 */
+.ppong-grid{grid-template-columns:repeat(2,1fr)!important;gap:9px!important}
+.ppong-cell{position:relative;border:1.5px solid var(--card-edge,var(--line))!important;border-radius:16px!important;
+  background:var(--card)!important;color:var(--ink)!important;padding:10px!important;font-size:13.5px!important;font-weight:700}
+.ppong-cell.on{border-color:var(--coral)!important;background:var(--coral-soft)!important}
+.ppong-cell.on::after{content:"\2713  입고 있음";position:absolute;top:6px;right:6px;z-index:2;
+  background:var(--coral-deep);color:#fff;font-size:12.5px;font-weight:700;line-height:1.4;
+  padding:2px 8px;border-radius:999px;pointer-events:none}
+.ppong-cell img{aspect-ratio:auto!important;height:110px!important;object-fit:contain!important}
 /* v67 접근성·가독성 */
 :focus-visible{outline:3px solid #7c5cd6;outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -7428,7 +7507,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
 /* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
 (function(){try{
-  var UPDATE_VERSION='2026-12-18-ppong-xmas-v110';
+  var UPDATE_VERSION='2026-12-18-ppong-top-v111';
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
   var veil=document.createElement('div');
@@ -7436,9 +7515,9 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='🎄🎎 뽀송이 크리스마스 옷과 한복이 새로 나왔어요!';
+  var h=document.createElement('div');h.textContent='✨ 상단이 깔끔해졌어요!';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
-  var p=document.createElement('p');p.textContent='옷장에 크리스마스 케이프와 한복이 추가됐어요. 12월 24~25일에는 크리스마스 옷, 설날과 신정에는 한복을 자동으로 입어요!';
+  var p=document.createElement('p');p.textContent='개인앱 내 집 도감과 같은 화면으로 맞췄어요. 탭은 아래로, 카드는 눌러서 자세히 봐요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
   var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center';
   function close(){try{localStorage.setItem(UPDATE_KEY,UPDATE_VERSION);}catch(e){}
@@ -7446,7 +7525,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   var ok=document.createElement('button');ok.type='button';ok.textContent='확인';
   ok.style.cssText='min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:var(--ink-soft,#666);font:inherit;font-weight:700;cursor:pointer';
   ok.addEventListener('click',close);
-  var go=document.createElement('button');go.type='button';go.textContent='옷장 보러 가기';
+  var go=document.createElement('button');go.type='button';go.textContent='확인했어요';
   go.style.cssText='min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--coral,#f2a0b5);background:var(--coral-soft,#ffeef3);color:var(--coral-deep,#c2506e);font:inherit;font-weight:800;cursor:pointer';
   go.addEventListener('click',function(){close();
     var b=document.getElementById('wardrobeBtn');if(b)b.click();});
@@ -7455,6 +7534,26 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   veil.addEventListener('click',function(e){if(e.target===veil)close();});
   document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc);}});
   setTimeout(function(){document.body.appendChild(veil);go.focus();},600);
+}catch(e){}})();
+</script>
+<script>
+/* ppong-same-as-personal-v111-js: 개인앱과 같은 카테고리 펼침 + 카드 펼침 */
+(function(){try{
+  document.querySelectorAll('.clean3-btn').forEach(function(btn){
+    var lb=btn.querySelector('.clean3-lb');
+    if(lb&&lb.textContent.indexOf('카테고리')===0){
+      btn.style.display='none';
+      var row=btn.closest('.clean3-row');
+      var body=row&&row.nextElementSibling;
+      if(body&&body.classList.contains('clean3-body'))body.classList.add('open');
+    }
+  });
+  document.querySelectorAll('.clean-search').forEach(function(box){box.classList.add('open')});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('button,a,input,select,textarea,label'))return;
+    var card=e.target.closest('.item,.wcard');
+    if(card&&!card.closest('#oGrid,#wardrobeHost,#outfitGrid,#shopGrid'))card.classList.toggle('expanded');
+  });
 }catch(e){}})();
 </script>
 <script id="v108-sw">if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});});}</script>
