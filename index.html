@@ -7370,6 +7370,37 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   });
 }catch(e){}})();
 
+
+/* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
+(function(){try{
+  var UPDATE_VERSION='2026-12-18-onsen-gyaru';
+  var UPDATE_KEY='share2_homeinv_update_seen';
+  if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
+  var veil=document.createElement('div');
+  veil.setAttribute('role','dialog');veil.setAttribute('aria-modal','true');veil.setAttribute('aria-label','업데이트 알림');
+  veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
+  var card=document.createElement('div');
+  card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
+  var h=document.createElement('div');h.textContent='✨ 새 소식이 있어요!';
+  h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
+  var p=document.createElement('p');p.textContent='앞으로 새 기능이나 옷이 추가되면 이렇게 알려드릴게요. 옷장에서 뽀송이 옷도 확인해보세요!';
+  p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
+  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center';
+  function close(){try{localStorage.setItem(UPDATE_KEY,UPDATE_VERSION);}catch(e){}
+    if(veil.parentNode)veil.parentNode.removeChild(veil);}
+  var ok=document.createElement('button');ok.type='button';ok.textContent='확인';
+  ok.style.cssText='min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:var(--ink-soft,#666);font:inherit;font-weight:700;cursor:pointer';
+  ok.addEventListener('click',close);
+  var go=document.createElement('button');go.type='button';go.textContent='옷장 보러 가기';
+  go.style.cssText='min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--coral,#f2a0b5);background:var(--coral-soft,#ffeef3);color:var(--coral-deep,#c2506e);font:inherit;font-weight:800;cursor:pointer';
+  go.addEventListener('click',function(){close();
+    var b=document.getElementById('wardrobeBtn');if(b)b.click();});
+  row.appendChild(ok);row.appendChild(go);
+  card.appendChild(h);card.appendChild(p);card.appendChild(row);veil.appendChild(card);
+  veil.addEventListener('click',function(e){if(e.target===veil)close();});
+  document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',esc);}});
+  setTimeout(function(){document.body.appendChild(veil);go.focus();},600);
+}catch(e){}})();
 </script>
 </body>
 </html>
