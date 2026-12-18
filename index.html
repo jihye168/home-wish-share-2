@@ -199,7 +199,7 @@
   .mode-btn{flex-direction:column; align-items:center; text-align:center; gap:4px; padding:9px 4px 15px;}
   .mode-emoji{width:28px; height:28px; font-size:15px; border-radius:9px;}
   .mode-txt b{font-size:12.5px;}
-  .mode-txt small{font-size:11.5px;}
+  .mode-txt small{font-size:12px;}
   .mode-btn{
     position:relative; display:flex; align-items:center; gap:9px; text-align:left;
     padding:11px 11px 17px; border-radius:16px; cursor:pointer;
@@ -219,7 +219,7 @@
     overflow:hidden; text-overflow:ellipsis;
   }
   .mode-txt small{
-    display:block; font-size:11.5px; color:var(--ink-soft); margin-top:1px;
+    display:block; font-size:12px; color:var(--ink-soft); margin-top:1px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .mode-handle{
@@ -241,7 +241,7 @@
   }
   .stat:active{transform:scale(.97);}
   .stat b{display:block;  font-size:19px; line-height:1.1;}
-  .stat span{display:block; font-size:11.5px; color:var(--ink-soft); margin-top:2px; white-space:nowrap; letter-spacing:-.02em;}
+  .stat span{display:block; font-size:12px; color:var(--ink-soft); margin-top:2px; white-space:nowrap; letter-spacing:-.02em;}
   .stat.on{border-color:var(--coral); background:var(--coral-soft);}
   .stat.ok b{color:var(--ok);} .stat.warn b{color:var(--warn);}
   .stat.out b{color:var(--out);} .stat.dday b{color:var(--coral-deep);}
@@ -439,7 +439,7 @@
     background:var(--card); border:1px solid var(--line); text-align:center;
   }
   .sum b{display:block;  font-weight:400; font-size:14px; letter-spacing:-.01em;}
-  .sum span{font-size:11.5px; color:var(--ink-soft);}
+  .sum span{font-size:12px; color:var(--ink-soft);}
 
   /* ---------- wish toolbar ---------- */
   .wtools{display:flex; gap:8px; align-items:center; margin-top:14px;}
@@ -483,7 +483,7 @@
     appearance:none; cursor:pointer; font:inherit; font-size:13.5px; font-weight:800; color:var(--ink);
     background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:10px 12px;}
   .wish-cat-head:active{transform:scale(.99);}
-  .wish-cat-head .n{font-size:11px; color:var(--ink-faint); font-weight:600;}
+  .wish-cat-head .n{font-size:12px; color:var(--ink-faint); font-weight:600;}
   .wish-cat-head .chev{margin-left:auto; font-size:12px; color:var(--ink-soft); font-weight:700;}
   .wcard{
     display:flex; gap:11px; padding:12px; border-radius:18px;
@@ -503,7 +503,7 @@
     font-size:12px; font-weight:700; padding:2.5px 8px; border-radius:99px;
     background:var(--paper-2); color:var(--ink-soft); white-space:nowrap;
   }
-  .age{font-size:11.5px; color:var(--ink-faint);}
+  .age{font-size:12px; color:var(--ink-faint);}
   .age.cool{color:var(--coral-deep); font-weight:600;}
   .wname{
      font-weight:400; font-size:16px;
@@ -588,7 +588,7 @@
   .dup-note{font-size:12.5px; color:var(--ink-soft); margin:2px 2px 10px; word-break:keep-all;}
   .dup-group{margin-bottom:14px;}
   .dup-head{font-weight:800; font-size:14px; color:var(--ink); padding:6px 2px; word-break:keep-all;}
-  .dup-head .n{font-size:11.5px; color:var(--coral-deep); font-weight:800; margin-left:4px;}
+  .dup-head .n{font-size:12px; color:var(--coral-deep); font-weight:800; margin-left:4px;}
   .dup-row{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
     border-radius:16px; padding:10px 12px; margin-bottom:6px; box-shadow:var(--shadow);}
   .dup-thumb{flex:none; width:42px; height:42px; border-radius:12px; background:var(--paper-2);
@@ -596,7 +596,7 @@
   .dup-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
   .dup-main{flex:1; min-width:0;}
   .dup-name{font-weight:700; font-size:14px; color:var(--ink); word-break:keep-all;}
-  .dup-meta{font-size:11.5px; color:var(--ink-soft); margin-top:1px; word-break:keep-all;}
+  .dup-meta{font-size:12px; color:var(--ink-soft); margin-top:1px; word-break:keep-all;}
   .dup-acts{flex:none; display:flex; gap:5px;}
   .dup-acts button{appearance:none; cursor:pointer; font:inherit; font-size:12px; font-weight:700;
     min-height:40px; padding:8px 11px; border-radius:11px; border:1px solid var(--line);
@@ -7009,7 +7009,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 /* ppong-xmas-v110: 크리스마스 케이프 착용·고정 시 크림·레드·그린 테마 */
 body[data-theme][data-season][data-xmas="true"]{--paper:#FFF7ED;--paper-2:#FDE8D8;--card:#FFFCF5;--line:#F0D8C8;--ink:#40261F;--ink-soft:#8A6A5C;--ink-faint:#B08A7A;--coral:#D94F4F;--coral-soft:#FBE3E0;--coral-deep:#A61E2E;--bg:#FFF7ED;--gyaru-bg:#FDE8D8}
 body[data-theme][data-season][data-xmas="true"],body[data-gyaru="true"][data-theme][data-season][data-xmas="true"]{background-color:#FFF7ED!important;background-image:radial-gradient(circle,rgba(193,39,45,.15) 2px,transparent 2.6px),radial-gradient(circle,rgba(46,125,79,.15) 2px,transparent 2.6px)!important;background-size:28px 28px!important;background-position:0 0,14px 14px!important;background-repeat:repeat!important;background-attachment:fixed!important}
-.ppong-cell .ppong-new{position:absolute;top:5px;left:5px;z-index:2;background:#A61E2E;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;pointer-events:none}
+.ppong-cell .ppong-new{position:absolute;top:5px;left:5px;z-index:2;background:#A61E2E;color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:999px;pointer-events:none}
 @media (prefers-color-scheme:dark){
 body[data-theme][data-season][data-xmas="true"]{--paper:#2A1E20;--paper-2:#3A2A2E;--card:#35262A;--line:#513A3E;--ink:#F7EADF;--ink-soft:#C9A8A0;--ink-faint:#A08078;--coral:#F08A8A;--coral-soft:#4A2E33;--coral-deep:#FFB3AB;--bg:#2A1E20;--gyaru-bg:#3A2A2E}
 body[data-theme][data-season][data-xmas="true"],body[data-gyaru="true"][data-theme][data-season][data-xmas="true"]{background-color:#2A1E20!important}
@@ -7552,7 +7552,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
 /* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
 (function(){try{
-  var UPDATE_VERSION='2026-12-18-ppong-xmas-shrink-v115';
+  var UPDATE_VERSION='2026-12-18-all-improve-v116';
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
   var veil=document.createElement('div');
@@ -7560,7 +7560,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='🎄 크리스마스 옷 크기를 줄였어요!';
+  var h=document.createElement('div');h.textContent='✨ 뽀송이 멘트와 첫 방문 안내가 새로워졌어요!';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
   var p=document.createElement('p');p.textContent='발이 잘리지 않게 다른 옷과 크기를 맞췄어요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
@@ -7602,5 +7602,138 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 }catch(e){}})();
 </script>
 <script id="v108-sw">if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});});}</script>
+
+<style id="v116-style">
+:root{color-scheme:light dark}
+#v116Fab{position:fixed;left:14px;bottom:92px;z-index:9998;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;color:#333;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+#v116Sheet{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:none}
+#v116Sheet.on{display:block}
+#v116Card{position:absolute;left:12px;right:12px;bottom:12px;max-height:78vh;overflow:auto;background:#fff;color:#222;border-radius:20px;padding:18px;font-size:14px;line-height:1.55}
+#v116Card h3{margin:0 0 10px;font-size:17px}
+#v116Card h4{margin:16px 0 6px;font-size:15px}
+#v116Card .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+#v116Card button{border:1px solid rgba(0,0,0,.15);background:#f6f2ec;color:#222;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+#v116Card button.on{background:#333;color:#fff}
+#v116Card .item{border:1px solid rgba(0,0,0,.09);border-radius:14px;padding:10px 12px;margin:8px 0}
+#v116Card .muted{opacity:.65;font-size:12.5px}
+#v116Card input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid rgba(0,0,0,.18);border-radius:12px;font-size:14px;background:inherit;color:inherit}
+#v116Banner{position:sticky;top:0;z-index:9997;background:#fff3cd;color:#664d03;padding:10px 14px;font-size:13.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+#v116Banner button{border:0;background:transparent;font-size:15px;cursor:pointer;color:inherit}
+@media (prefers-color-scheme:dark){
+ #v116Fab{background:#2a2521;color:#f3ede6;border-color:rgba(255,255,255,.18)}
+ #v116Card{background:#211d1a;color:#f3ede6}
+ #v116Card button{background:#332d28;color:#f3ede6;border-color:rgba(255,255,255,.16)}
+ #v116Card button.on{background:#f3ede6;color:#211d1a}
+ #v116Card .item{border-color:rgba(255,255,255,.13)}
+ #v116Banner{background:#4a3a12;color:#ffe9a8}
+}
+</style>
+
+<div id="v116Sheet" role="dialog" aria-modal="true"><div id="v116Card"></div></div>
+<button id="v116Fab" type="button" aria-label="새 기능 열기">✨</button>
+<script id="v116-script">
+(function(){
+'use strict';
+var sheet=document.getElementById('v116Sheet'),card=document.getElementById('v116Card'),fab=document.getElementById('v116Fab');
+window.__v116={open:function(html){card.innerHTML=html+'<div class="row"><button type="button" id="v116Close">닫기</button></div>';sheet.classList.add('on');document.getElementById('v116Close').onclick=window.__v116.close;},
+close:function(){sheet.classList.remove('on');},
+esc:function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});},
+get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+keys:function(){var a=[];try{for(var i=0;i<localStorage.length;i++)a.push(localStorage.key(i));}catch(e){}return a;}};
+sheet.addEventListener('click',function(e){if(e.target===sheet)window.__v116.close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.__v116.close();});
+fab.addEventListener('click',function(){if(window.__v116Render)window.__v116Render();});
+})();
+</script>
+
+<script id="v116-app">
+(function(){
+'use strict';var V=window.__v116;
+function items(){var out=[];V.keys().forEach(function(k){
+ if(k.indexOf('wishlist_item:')>=0||k.indexOf('homeinv_items.')>=0){var v=V.get(k,null);
+  if(v&&typeof v==='object'&&v.name)out.push(v);}});return out;}
+function norm(s){return String(s||'').toLowerCase().replace(/[\s\-_/()\[\]·.,'"]/g,'');}
+function sim(a,b){a=norm(a);b=norm(b);if(!a||!b)return 0;if(a===b)return 1;
+ var sh=a.length<b.length?a:b,lo=a.length<b.length?b:a;
+ if(lo.indexOf(sh)>=0&&sh.length>=3)return .85;
+ var hit=0;for(var i=0;i+1<sh.length;i++){if(lo.indexOf(sh.slice(i,i+2))>=0)hit++;}
+ return sh.length>1?hit/(sh.length-1):0;}
+function dupHtml(list){
+ var pairs=[];
+ for(var i=0;i<list.length;i++)for(var j=i+1;j<list.length;j++){
+  var s=sim(list[i].name,list[j].name);
+  var sameBrand=list[i].brand&&list[i].brand===list[j].brand;
+  var samePrice=list[i].price&&Number(list[i].price)===Number(list[j].price);
+  if(s>=.72||(s>=.55&&(sameBrand||samePrice)))pairs.push({a:list[i],b:list[j],s:Math.round(s*100)});
+ }
+ pairs.sort(function(x,y){return y.s-x.s;});
+ if(!pairs.length)return '<div class="item">비슷한 이름의 중복 의심 항목이 없어요. 👍</div>';
+ return pairs.slice(0,30).map(function(p){return '<div class="item"><b>'+V.esc(p.a.name)+'</b><br><b>'+V.esc(p.b.name)+'</b><div class="muted">이름 유사도 '+p.s+'%'+(p.a.brand&&p.a.brand===p.b.brand?' · 같은 브랜드':'')+'</div></div>';}).join('')
+  +(pairs.length>30?'<div class="muted">외 '+(pairs.length-30)+'쌍 더 있어요.</div>':'');
+}
+function priceHtml(list){
+ var rows=[];
+ list.forEach(function(it){if(Array.isArray(it.priceHistory))it.priceHistory.forEach(function(h){
+  if(h&&h.from!=null&&h.to!=null&&Number(h.from)!==Number(h.to))rows.push({name:it.name,from:Number(h.from),to:Number(h.to),at:h.at||''});});});
+ rows.sort(function(a,b){return String(b.at).localeCompare(String(a.at));});
+ if(!rows.length)return '<div class="item">가격 변동 기록이 아직 없어요. 위시 가격을 수정하면 여기에 쌓여요.</div>';
+ return rows.slice(0,30).map(function(r){var d=r.to-r.from;var pct=r.from?Math.round(d/r.from*100):0;
+  return '<div class="item"><b>'+V.esc(r.name)+'</b><br>'+r.from.toLocaleString()+'원 → '+r.to.toLocaleString()+'원 <b>'+(d>0?'▲':'▼')+' '+Math.abs(d).toLocaleString()+'원 ('+(pct>0?'+':'')+pct+'%)</b><div class="muted">'+V.esc(r.at)+'</div></div>';}).join('');
+}
+window.__v116Render=function(){var list=items();
+ V.open('<h3>🔎 중복 검사 강화</h3><div class="muted">이름 유사도·브랜드·가격을 함께 봐요. 전체 '+list.length+'개 검사</div>'+dupHtml(list)
+ +'<h4>💸 가격 변동</h4>'+priceHtml(list));};
+})();
+</script>
+
+<script id="v116-app">
+(function(){
+'use strict';var V=window.__v116;
+var GUIDE='<h3>👋 처음 오셨나요?</h3>'
+ +'<div class="item"><b>내 방</b> — 가진 물건을 카테고리·브랜드별로 정리해요.<br><b>위시</b> — 갖고 싶은 것을 가격과 함께 모아둬요.<br><b>화장대</b> — 화장품과 조합을 기록해요.</div>'
+ +'<div class="item">🎀 옷장에서 캐릭터 옷을 갈아입히면 테마 색도 함께 바뀌어요.<br>⚙️ 설정에서 백업 파일을 내보내고 불러올 수 있어요. 기록은 이 기기에만 저장돼요.</div>'
+ +'<div class="muted">왼쪽 아래 ✨ 버튼에서 중복 검사와 가격 변동을 볼 수 있어요.</div>';
+var prevRender=window.__v116Render;
+window.__v116Render=function(){prevRender();var card=document.getElementById('v116Card');var div=document.createElement('div');div.innerHTML=GUIDE;card.insertBefore(div,card.firstChild);};
+var KEY='share2_homeinv_guide_v116';
+if(!localStorage.getItem(KEY)){
+ setTimeout(function(){V.open(GUIDE+'<div class="row"><button type="button" id="v116GuideOk">알겠어요</button></div>');
+  document.getElementById('v116GuideOk').onclick=function(){try{localStorage.setItem(KEY,'1');}catch(e){}V.close();};},600);
+}
+})();
+</script>
+
+<script id="v116-ppong">
+(function(){
+'use strict';var V=window.__v116;
+var QUOTES=[
+ '킁킁, 오늘도 포근한 하루예요.',
+ '귀 쫑긋! 정리할 물건이 보이나요?',
+ '깡총깡총, 위시 목록을 구경하러 가요.',
+ '털이 보송보송해지는 기분이에요.',
+ '천천히 골라도 괜찮아요. 저는 여기서 기다릴게요.',
+ '오늘은 어떤 옷이 어울릴까요?',
+ '당근처럼 반짝이는 하루 되세요.',
+ '기록해 두면 나중에 찾기 쉬워요.',
+ '눈밭처럼 하얀 마음으로 시작해요.',
+ '작은 정리 하나가 큰 기쁨이 돼요.',
+ '졸리면 쉬었다가 다시 와도 돼요.',
+ '뽀송이가 응원하고 있어요. 파이팅이에요!'
+];
+var prev=window.__v116Render;
+window.__v116Render=function(){
+ prev();
+ var card=document.getElementById('v116Card');
+ var div=document.createElement('div');
+ div.innerHTML='<h4>🐰 뽀송이 한마디</h4><div class="item" id="v116Quote"></div><div class="row"><button type="button" id="v116QuoteBtn">다른 멘트</button></div>';
+ card.insertBefore(div,card.lastElementChild);
+ var q=document.getElementById('v116Quote');
+ function pick(){q.textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];}
+ pick();document.getElementById('v116QuoteBtn').onclick=pick;
+};
+})();
+</script>
+
 </body>
 </html>

@@ -1,6 +1,6 @@
-/* v115 offline cache: network-first for pages, cache fallback when offline.
+/* v1165 offline cache: network-first for pages, cache fallback when offline.
    Only pages/assets actually visited are stored. */
-const CACHE = 'home-wish-share-2-v115';
+const CACHE = 'home-wish-share-2-v116';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
