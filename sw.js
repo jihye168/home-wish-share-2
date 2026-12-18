@@ -1,8 +1,8 @@
-/* v119 offline cache.
+/* v122 offline cache.
    - Pages: network-first with HTTP-cache revalidation (no stale HTML flash), cache fallback offline.
    - Fonts/icon/manifest: cache-first + background refresh, so Paperlogy is instant on repeat visits.
    - Fonts and icon are precached on install. */
-const CACHE = 'home-wish-share-2-v119';
+const CACHE = 'home-wish-share-2-v122';
 const PRECACHE = ['./fonts/Paperlogy-4Regular.woff2', './fonts/Paperlogy-7Bold.woff2', './icon-home.png', './manifest.webmanifest'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).catch(() => {}).then(() => self.skipWaiting()));
