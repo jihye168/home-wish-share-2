@@ -1,7 +1,12 @@
-/* v117 offline cache: network-first for pages, cache fallback when offline.
-   Only pages/assets actually visited are stored. */
-const CACHE = 'home-wish-share-2-v117';
-self.addEventListener('install', (e) => { self.skipWaiting(); });
+/* v119 offline cache.
+   - Pages: network-first with HTTP-cache revalidation (no stale HTML flash), cache fallback offline.
+   - Fonts/icon/manifest: cache-first + background refresh, so Paperlogy is instant on repeat visits.
+   - Fonts and icon are precached on install. */
+const CACHE = 'home-wish-share-2-v119';
+const PRECACHE = ['./fonts/Paperlogy-4Regular.woff2', './fonts/Paperlogy-7Bold.woff2', './icon-home.png', './manifest.webmanifest'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).catch(() => {}).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
@@ -15,10 +20,23 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/__login')) return;
+  const isAsset = /\.(?:woff2|png|webmanifest)$/.test(url.pathname);
+  if (isAsset) {
+    e.respondWith(
+      caches.match(req, { ignoreSearch: true }).then((hit) => {
+        const net = fetch(req).then((res) => {
+          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {}); }
+          return res;
+        }).catch(() => hit || Response.error());
+        return hit || net;
+      })
+    );
+    return;
+  }
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
-        if (res && res.ok && (req.mode === 'navigate' || /\.(?:woff2|png|webmanifest)$/.test(url.pathname))) {
+        if (res && res.ok && req.mode === 'navigate') {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }

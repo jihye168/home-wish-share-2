@@ -1,7 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="preload" href="./fonts/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="./fonts/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin><style id="critical-v119">@font-face{font-family:'Paperlogy';src:url('./fonts/Paperlogy-4Regular.woff2') format('woff2');font-weight:100 500;font-style:normal;font-display:swap}@font-face{font-family:'Paperlogy';src:url('./fonts/Paperlogy-7Bold.woff2') format('woff2');font-weight:600 900;font-style:normal;font-display:swap}html{background:var(--pre-bg,#FDF8F0)}body{margin:0;background:var(--pre-bg,#FDF8F0);font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}@media (prefers-color-scheme:dark){html{background:var(--pre-bg,#201B17)}body{background:var(--pre-bg,#201B17)}}</style><script>/*flicker-v119: paint saved theme/outfit bg before body renders*/(function(){try{
+var dark=matchMedia('(prefers-color-scheme: dark)').matches;
+var paper={spring:['#fdf1f4','#26181e'],summer:['#eef8f4','#142420'],autumn:['#faf3e8','#251c13'],winter:['#eef4fb','#16202c']};
+var t=localStorage.getItem('share2_ppong_theme')||localStorage.getItem('share2_ppong_season');
+if(!paper[t])t='winter';
+var out=localStorage.getItem('share2_ppong_pose')||'';
+var d=new Date(),md=(d.getMonth()+1)*100+d.getDate(),ymd=d.getFullYear()*10000+md;
+if(md===1224||md===1225)out='xmas';
+else if(md===101||(ymd>=20260216&&ymd<=20260218)||(ymd>=20270206&&ymd<=20270209))out='hanbok';
+var bg=paper[t][dark?1:0];
+if(/xmas/.test(out))bg=dark?'#2A1E20':'#FFF7ED';
+else if(/hanbok/.test(out))bg=dark?'#2A1E22':'#FFF8EE';
+document.documentElement.style.setProperty('--pre-bg',bg);
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef4fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#201B17" media="(prefers-color-scheme: dark)">
@@ -7620,7 +7633,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   });
 }catch(e){}})();
 </script>
-<script id="v108-sw">if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});});}</script>
+<script id="v108-sw">if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(function(){});});}</script>
 
 <style id="v116-style">
 :root{color-scheme:light dark}
