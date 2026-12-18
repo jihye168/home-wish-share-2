@@ -1024,6 +1024,82 @@ body[data-gyaru="true"][data-season="winter"]{--gyaru-bg:#e3eef9!important;--ui-
   body[data-gyaru="true"][data-season="winter"]{--gyaru-bg:#1c2a3a!important;--ui-bg:#1c2a3a;background-color:#1c2a3a!important}
 }
 </style>
+<style id="uiux-v123">
+/* uiux-v123: 화면마다 핵심 행동 하나 / 보조는 약하게 / 3색 유지 / 공통 위계 */
+:root{--ui-r-card:18px;--ui-r-ctl:14px;--ui-gap:12px;--ui-touch:44px}
+html{-webkit-text-size-adjust:100%}
+body{line-height:1.55;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg{max-width:100%}
+p,li,td,th,dd,dt{overflow-wrap:break-word}
+h1{font-size:22px!important;line-height:1.25!important;font-weight:800!important}
+h2{font-size:17px!important;line-height:1.35!important;font-weight:800!important}
+h3{font-size:15px!important;line-height:1.4!important;font-weight:700!important}
+small{font-size:12.5px;line-height:1.5}
+button,[role="button"],a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ui-point)!important;outline-offset:2px!important}
+::selection{background:var(--ui-soft)}
+/* 입력: 16px 미만이면 iOS가 화면을 확대함 + 터치 높이 */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+select,textarea{font-size:16px!important;min-height:var(--ui-touch);border-radius:var(--ui-r-ctl)}
+textarea{line-height:1.6;padding:12px!important}
+input[type="checkbox"],input[type="radio"]{width:22px;height:22px;flex:none;accent-color:var(--ui-point)}
+::placeholder{opacity:.55}
+/* 핵심 행동 하나만 강하게 */
+.primary,.btn-primary,button.primary{
+  background:var(--ui-point)!important;border-color:var(--ui-point)!important;color:#fff!important;
+  min-height:48px!important;border-radius:var(--ui-r-ctl)!important;
+  font-size:15px!important;font-weight:800!important;padding:12px 18px!important;
+  box-shadow:0 4px 14px rgba(59,51,46,.16)!important}
+.fab{width:56px!important;height:56px!important;min-height:56px!important;
+  background:var(--ui-point)!important;color:#fff!important;
+  box-shadow:0 6px 18px rgba(59,51,46,.22)!important}
+/* 보조 버튼은 약하게 (숨기지 않음) */
+.btn,.btn-soft,.sbtn,.minibtn,.tool,.ghostbtn,.sortbtn,.closebtn,.iconbtn,.icobtn{
+  min-height:40px;border-radius:12px;font-weight:700}
+.minibtn,.mc-small-btn{font-size:12.5px!important;padding:8px 10px!important}
+button:disabled,[aria-disabled="true"]{opacity:.45!important;cursor:default!important}
+/* 칩·필: 한 줄 스크롤 + 터치 높이 */
+.chip,.pill,.mini-chip,.elem-chip,.stat-pill,.fpill{
+  min-height:36px;padding:8px 12px!important;font-size:13px!important;line-height:1.3}
+.chips,.filters{scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+/* 하단 탭: 핵심 이동만, 안전영역 포함 */
+.tabbar button,.tabbar .tab{min-height:48px}
+.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+/* 카드 공통: 모서리·테두리·그림자 통일 */
+.panel,.rt-card,.lg-card,.pcard,.stats-card,.hero-card,.mascot-card,.nav-card,.shop-card,.item{
+  border-radius:var(--ui-r-card)!important}
+.panel,.rt-card,.lg-card,.stats-card,.shop-card{
+  box-shadow:0 2px 10px rgba(59,51,46,.06)!important}
+/* 시트·모달: 넘침·복구 */
+.sheet{max-height:92dvh!important;overflow-y:auto!important;overscroll-behavior:contain;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
+  border-radius:22px 22px 0 0!important}
+.sheet-head,.sheethead{position:sticky;top:0;background:var(--ui-card);z-index:2;padding-top:8px}
+/* 빈 화면·오류: 안내가 보이게 */
+.empty,.lg-empty,.mc-empty,.rt-empty,.cal-empty,.ct-empty,.dlx-lw-empty,.td-empty{
+  text-align:center!important;line-height:1.6!important;padding:28px 16px!important;
+  color:var(--ui-text)!important;overflow-wrap:break-word}
+.err,[class*="error"]{line-height:1.55;overflow-wrap:break-word}
+/* ✨ 보조 패널 버튼은 핵심 행동보다 약하게 */
+#v116Fab{width:40px!important;height:40px!important;min-height:40px!important;
+  box-shadow:none!important;opacity:.92}
+#v116Card{max-height:80dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:var(--ui-r-card)!important}
+#v116Card button{min-height:40px;border-radius:12px}
+/* 긴 제목·이름은 2줄까지, 가격·날짜는 줄바꿈 금지 */
+.reading-title,.item .name,.shop-name{display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.price,.date,.cnt,.meta{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* home: 핵심=+ 추가, 검색·카테고리는 위, 나머지는 접힌 상태 유지 */
+.searchbox input{min-height:48px!important;border-radius:999px!important}
+.item{margin-bottom:10px}
+.detail-line{line-height:1.55;overflow-wrap:break-word}
+.htab{min-height:48px}
+</style>
 </head>
 <body data-theme="usagi" data-season="winter">
 <div class="wrap">
@@ -7691,7 +7767,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
 /* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
 (function(){try{
-  var UPDATE_VERSION='2026-12-18-special-theme-v122';
+  var UPDATE_VERSION='2026-12-18-uiux-v123';
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
   var veil=document.createElement('div');
@@ -7699,7 +7775,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='🎨 특이 테마 배경은 그대로예요!';
+  var h=document.createElement('div');h.textContent='🧭 화면이 더 보기 편해졌어요!';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
   var p=document.createElement('p');p.textContent='갸루·온천·크리스마스·한복 테마는 전용 배경과 색을 유지해요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
@@ -7894,5 +7970,31 @@ window.__v116Render=function(){
 })();
 </script>
 
+
+<script id="uiux-v123-js">
+(function(){
+  // 깨진 이미지: 레이아웃 유지한 채 숨겨 빈 화면처럼 보이지 않게
+  document.addEventListener('error',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'){t.style.visibility='hidden';t.setAttribute('aria-hidden','true');}
+  },true);
+  function tidy(){
+    // 많은 데이터: 화면 밖 이미지 디코딩 지연 (첫 화면 이미지는 그대로)
+    var imgs=document.images;
+    for(var i=6;i<imgs.length;i++){
+      if(!imgs[i].getAttribute('loading'))imgs[i].setAttribute('loading','lazy');
+      imgs[i].setAttribute('decoding','async');
+    }
+    // 아이콘만 있는 버튼에 접근성 이름 보강
+    var btns=document.querySelectorAll('button:not([aria-label])');
+    for(var j=0;j<btns.length;j++){
+      var tx=(btns[j].textContent||'').trim();
+      if(tx&&tx.length<=2)btns[j].setAttribute('aria-label',btns[j].title||tx);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tidy);
+  else tidy();
+})();
+</script>
 </body>
 </html>
