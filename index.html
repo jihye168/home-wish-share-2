@@ -611,6 +611,10 @@ document.documentElement.style.setProperty('--pre-bg',bg);
     min-height:40px; padding:8px 11px; border-radius:11px; border:1px solid var(--line);
     background:var(--paper-2); color:var(--ink-soft);}
   .dup-acts button.danger{color:var(--out); border-color:var(--out); background:var(--out-bg);}
+  .dup-not-row{display:flex; justify-content:flex-end; margin:2px 0 4px;}
+  .dup-not-btn{appearance:none; cursor:pointer; font:inherit; font-size:13px; font-weight:700;
+    min-height:44px; padding:10px 16px; border-radius:999px; border:1px solid var(--line);
+    background:var(--paper-2); color:var(--ink-soft);}
   .sel-check{flex:none; align-self:center; width:40px; height:40px; min-height:40px; appearance:none;
     cursor:pointer; font:inherit; font-size:17px; font-weight:800; border-radius:12px;
     border:1.5px solid var(--line); background:var(--paper-2); color:var(--ui-on-dark); padding:0;}
@@ -3074,6 +3078,25 @@ mark.hl{background:#FEE500;color:inherit;border-radius:3px;padding:0 2px}
       if(n) b.removeAttribute('disabled'); else b.setAttribute('disabled', '');
     });
   }
+  /* v154: 중복 모아보기 그룹을 '중복 아님'으로 표시할 쌍 키.
+     dupGroups 필터(normKeyPart)와 ✨ 패널(norm) 양쪽 형식 모두 저장해 어느 쪽에서도 제외되게 한다. */
+  function dupNotIdent(it, alt){
+    if(it.id) return 'id:' + it.id;
+    var norm = alt
+      ? function(s){ return String(s || '').toLowerCase().replace(/[\s\-_/()\[\]·.,'"]/g, ''); }
+      : normKeyPart;
+    return norm(it.name) + '|' + norm(it.brand) + '|' + (Number(it.price) || 0);
+  }
+  function dupNotGroupKeys(g){
+    var keys = [];
+    for(var i = 0; i < g.rows.length; i++)
+      for(var j = i + 1; j < g.rows.length; j++)
+        [false, true].forEach(function(alt){
+          var k = [dupNotIdent(g.rows[i].it, alt), dupNotIdent(g.rows[j].it, alt)].sort().join('||');
+          if(keys.indexOf(k) < 0) keys.push(k);
+        });
+    return keys;
+  }
   function dupRowHtml(r){
     var it = r.it, isHome = r.kind === 'home';
     var cat = isHome ? it.category : it.cat;
@@ -3129,7 +3152,11 @@ mark.hl{background:#FEE500;color:inherit;border-radius:3px;padding:0 2px}
           return '<div class="dup-group"><div class="dup-head">👯 ' + esc(g.name)
             + ' · ' + (g.brand ? '🏷️ ' + esc(g.brand) : '브랜드 없음')
             + '<span class="n">' + g.rows.length + '개 (내 방 ' + homeN + ' · 위시 ' + wishN + ')</span></div>'
-            + g.rows.map(dupRowHtml).join('') + '</div>';
+            + g.rows.map(dupRowHtml).join('')
+            + '<div class="dup-not-row"><button class="dup-not-btn" data-dupnotgroup="'
+            + encodeURIComponent(JSON.stringify(dupNotGroupKeys(g)))
+            + '" type="button" aria-label="「' + esc(g.name) + '」 그룹은 중복이 아니에요">✓ 중복 아님</button></div>'
+            + '</div>';
         }).join('');
       }
     }
@@ -3304,6 +3331,20 @@ mark.hl{background:#FEE500;color:inherit;border-radius:3px;padding:0 2px}
     });
     var dupList = document.getElementById('dupList');
     if(dupList) dupList.addEventListener('click', function(e){
+      var notBtn = e.target.closest('[data-dupnotgroup]');
+      if(notBtn){
+        try{
+          var keys = JSON.parse(decodeURIComponent(notBtn.getAttribute('data-dupnotgroup') || '[]'));
+          var arr = [];
+          try{ arr = JSON.parse(localStorage.getItem('share2_homeinv_dup_not_v117') || '[]') || []; }catch(e2){ arr = []; }
+          if(!Array.isArray(arr)) arr = [];
+          keys.forEach(function(k){ if(arr.indexOf(k) < 0) arr.push(k); });
+          localStorage.setItem('share2_homeinv_dup_not_v117', JSON.stringify(arr));
+        }catch(e3){}
+        render();
+        toast('중복 아님으로 표시했어요 · 다음부터 이 그룹은 빼요');
+        return;
+      }
       var ed = e.target.closest('[data-dupedit]');
       var del = e.target.closest('[data-dupdel]');
       var ref = ed ? ed.getAttribute('data-dupedit') : (del ? del.getAttribute('data-dupdel') : '');
