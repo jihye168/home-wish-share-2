@@ -6979,7 +6979,7 @@ input,select,textarea{box-shadow:none!important}
 .hero .bubble{font-size:12.5px!important;padding:4px 8px!important;border-radius:9px!important}
 .fab{left:auto!important;right:16px!important;transform:none!important;width:56px!important;height:56px!important;padding:0!important;border-radius:50%!important;font-size:26px!important;line-height:1!important;justify-content:center!important;bottom:calc(72px + var(--safe))!important;box-shadow:0 4px 14px rgba(60,45,30,.18)!important}
 .fab:active{transform:scale(.94)!important}
-body:not(:has(#appsHomeBtn)) .fab{bottom:calc(18px + var(--safe))!important}
+body:not(:has(#appsHomeBtn)) .fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
 .item,.wcard,.mc-card,.wallet,.mode-btn,.stat{border-color:color-mix(in srgb,var(--line) 55%,transparent)!important;box-shadow:0 1px 2px rgba(60,45,30,.03)!important}
 ul.list{gap:14px!important}
 .wlist{gap:14px!important}
@@ -7552,12 +7552,12 @@ body[data-theme][data-season][data-hanbok="true"],body[data-gyaru="true"][data-t
 /* formerly clean-ui-v4-js */
 
 (function(){
-  /* 추가 버튼은 동그란 + 버튼 하나로: 라벨은 aria-label로만 남겨요. */
+  /* 추가 버튼은 라벨 보이는 알약 버튼: 라벨을 지우지 않고 aria-label만 맞춰요. */
   var fab=document.getElementById('fab'), label=document.getElementById('fabLabel');
   function fixFab(){
     if(!fab||!label) return;
     var t=(label.textContent||'').trim();
-    if(t&&t!=='＋'){ fab.setAttribute('aria-label',t.replace(/^＋\s*/,'')); label.textContent='＋'; }
+    if(t){ fab.setAttribute('aria-label',t.replace(/^＋\s*/,'')); }
   }
   fixFab();
   if(label) new MutationObserver(fixFab).observe(label,{childList:true,characterData:true,subtree:true});
@@ -8547,6 +8547,8 @@ else{init();mo.observe(document.body,{childList:true,subtree:true})}
  box-shadow:0 8px 22px rgba(59,51,46,.24)!important}
 #fab:active{transform:scale(.96)!important}
 #fabLabel{white-space:nowrap!important}
+/* 하단 탭(.modewrap) 위로: 옛 body:not(:has(...)) 규칙보다 명시도를 높여 고정 */
+body:not(:has(#appsHomeBtn)) #fab{bottom:calc(96px + env(safe-area-inset-bottom))!important}
 .homeux-hint{margin:6px 0 14px;padding:10px 12px;border-radius:14px;
  background:var(--ui-soft,#FFF3E2);border:1.5px solid var(--ui-main,#E8A87C);
  color:var(--ui-text,#3B332E);font-size:13.5px;line-height:1.55;word-break:keep-all}
