@@ -1095,6 +1095,19 @@ button:disabled,[aria-disabled="true"]{opacity:.45!important;cursor:default!impo
 .item{margin-bottom:10px}
 .detail-line{line-height:1.55;overflow-wrap:break-word}
 .htab{min-height:48px}
+
+/* char-dropdown-v143 + narrow-v144: 목록은 버튼 아래로, 너비는 목록만큼만 */
+#charBar{flex-wrap:wrap!important}
+#charBar #charList{display:none;order:10;flex:0 0 auto!important;width:max-content!important;
+  max-width:calc(100% - 8px);flex-direction:column;gap:6px;margin:2px auto 0!important;padding:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow)}
+#charBar #charList.open{display:flex!important}
+#charBar #charList .char-pick{flex:none!important;width:100%;min-height:44px!important;
+  display:flex!important;align-items:center;justify-content:space-between;gap:18px;
+  white-space:nowrap;padding:10px 14px!important;border-radius:12px;text-align:left;
+  font-size:14px!important;box-shadow:none}
+#charBar #charList .char-pick.on::after{content:'✓';font-weight:800}
 </style>
 </head>
 <body data-theme="usagi" data-season="winter">
@@ -8537,9 +8550,9 @@ else{init();mo.observe(document.body,{childList:true,subtree:true})}
 </style>
 
 <style id="home-ux-v137-style">
-/* 핵심 행동: 물건 추가를 라벨 보이는 알약 버튼으로 가장 먼저 보이게 */
-#fab{width:auto!important;height:auto!important;min-width:140px!important;min-height:56px!important;
- padding:0 22px!important;border-radius:999px!important;font-size:15.5px!important;font-weight:800!important;
+/* 핵심 행동: 물건 추가를 라벨 보이는 알약 버튼으로, 너비는 v146에서 줄임 */
+#fab{width:auto!important;height:auto!important;min-width:104px!important;min-height:56px!important;
+ padding:0 16px!important;border-radius:999px!important;font-size:15.5px!important;font-weight:800!important;
  letter-spacing:-.01em;right:16px!important;left:auto!important;transform:none!important;
  bottom:calc(96px + env(safe-area-inset-bottom))!important;z-index:65!important;
  justify-content:center!important;white-space:nowrap!important;
