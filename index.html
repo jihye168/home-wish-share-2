@@ -479,6 +479,12 @@
 
   /* ---------- wish cards ---------- */
   .wlist{margin-top:12px; display:grid; gap:11px;}
+  .wish-cat-head{grid-column:1/-1; display:flex; align-items:center; gap:7px; width:100%; text-align:left;
+    appearance:none; cursor:pointer; font:inherit; font-size:13.5px; font-weight:800; color:var(--ink);
+    background:var(--paper-2); border:1px solid var(--line); border-radius:14px; padding:10px 12px;}
+  .wish-cat-head:active{transform:scale(.99);}
+  .wish-cat-head .n{font-size:11px; color:var(--ink-faint); font-weight:600;}
+  .wish-cat-head .chev{margin-left:auto; font-size:12px; color:var(--ink-soft); font-weight:700;}
   .wcard{
     display:flex; gap:11px; padding:12px; border-radius:18px;
     background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow);
@@ -3102,6 +3108,34 @@
     if(none) html += '<button class="chip' + (view.wseries === '__none__' ? ' on' : '') + '" data-wseries="__none__" type="button">시리즈 없음 <span class="n">' + none + '</span></button>';
     elWishSeries.innerHTML = html;
   }
+  /* 위시 카테고리 그룹 접기: 기본 접힘, 검색·필터 중에는 펼쳐서 결과가 바로 보이게 해요. */
+  var wishGroupOpen = {};
+  var wishGroupSig = null;
+  function wishGroupedHtml(list){
+    var sig = [String(view.q || '').trim(), view.wcat, view.wstatus, view.wbrand, view.wchar, view.wseries].join('|');
+    if(sig !== wishGroupSig){ wishGroupSig = sig; wishGroupOpen = {}; }
+    var filtering = !!(String(view.q || '').trim() || view.wcat !== '전체' || view.wstatus !== '전체'
+      || view.wbrand !== '전체' || view.wchar !== '전체' || view.wseries !== '전체');
+    var groups = {}, order = [];
+    HOME_CATS.forEach(function(c){ groups[c] = []; });
+    list.forEach(function(it){
+      var c = HOME_CATS.indexOf(it.cat) >= 0 ? it.cat : '기타';
+      groups[c].push(it);
+    });
+    HOME_CATS.forEach(function(c){ if(groups[c].length) order.push(c); });
+    var html = '';
+    order.forEach(function(c){
+      var rows = groups[c];
+      var open = Object.prototype.hasOwnProperty.call(wishGroupOpen, c)
+        ? !!wishGroupOpen[c] : (filtering || order.length === 1);
+      html += '<button class="wish-cat-head" data-wgroup="' + esc(c) + '" type="button" aria-expanded="'
+        + (open ? 'true' : 'false') + '">' + esc(c)
+        + ' <span class="n">' + rows.length + '개</span>'
+        + '<span class="chev">' + (open ? '▴ 접기' : '▾ 펼치기') + '</span></button>';
+      if(open) html += rows.map(wishCard).join('');
+    });
+    return html;
+  }
   function renderWish(){
     renderWallet();
     renderWishCats();
@@ -3112,7 +3146,7 @@
     if(sel && sel.value !== view.sort) sel.value = view.sort;
 
     var list = visibleWish();
-    elWishList.innerHTML = list.map(wishCard).join('');
+    elWishList.innerHTML = wishGroupedHtml(list);
 
     if(list.length === 0){
       var title, sub;
@@ -3866,6 +3900,13 @@
   });
 
   elWishList.addEventListener('click', function(e){
+    var groupBtn = e.target.closest('[data-wgroup]');
+    if(groupBtn){
+      var gcat = groupBtn.getAttribute('data-wgroup');
+      wishGroupOpen[gcat] = groupBtn.getAttribute('aria-expanded') !== 'true';
+      renderWish();
+      return;
+    }
     var setBtn = e.target.closest('[data-wset]');
     if(setBtn){
       setWishStatus(setBtn.getAttribute('data-wset'), setBtn.getAttribute('data-wstatus'));
