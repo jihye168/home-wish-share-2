@@ -8507,12 +8507,19 @@ else{init();mo.observe(document.body,{childList:true,subtree:true})}
   border-radius:12px!important;display:block!important}
 #oVeil .ppong-name{font-size:13.5px!important;font-weight:700!important;line-height:1.25!important;
   word-break:keep-all!important;text-align:center!important}
-#oVeil .ppong-cell .ppong-new{top:6px!important;left:6px!important}
-#oVeil .ppong-cell.on::after{content:"\2713  입고 있음"!important;position:absolute!important;
-  top:6px!important;right:6px!important;z-index:2!important;width:auto!important;height:auto!important;
-  display:block!important;background:var(--coral-deep)!important;color:#fff!important;
-  font-size:12.5px!important;font-weight:700!important;line-height:1.4!important;
-  padding:2px 8px!important;border-radius:999px!important;pointer-events:none!important}
+#oVeil .ppong-cell .ppong-new{top:6px!important;left:6px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:calc(100% - 12px)!important;height:auto!important;
+  padding:1px 6px!important;font-size:12px!important;line-height:1.25!important;
+  letter-spacing:0!important;white-space:nowrap!important}
+#oVeil .ppong-cell.on::after{content:"\2713 입고 있음"!important;position:absolute!important;
+  top:6px!important;right:6px!important;z-index:2!important;width:max-content!important;
+  max-width:calc(100% - 12px)!important;height:auto!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:var(--coral-deep)!important;color:#fff!important;
+  font-size:12px!important;font-weight:700!important;line-height:1.25!important;
+  letter-spacing:0!important;white-space:nowrap!important;
+  padding:1px 6px!important;border-radius:999px!important;pointer-events:none!important}
 </style>
 </body>
 </html>
