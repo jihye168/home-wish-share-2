@@ -7771,7 +7771,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
 /* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
 (function(){try{
-  var UPDATE_VERSION='2026-12-18-manual-v124';
+  var UPDATE_VERSION='2026-12-18-all93-v126';
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
   if(!localStorage.getItem('share2_homeinv_manual_v124_seen'))return; /* 설명서 팝업이 먼저 */
@@ -7780,7 +7780,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='📖 사용 설명서가 생겼어요!';
+  var h=document.createElement('div');h.textContent='📖 백업·임시저장·오프라인 안내가 생겼어요!';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
   var p=document.createElement('p');p.textContent='⚙️ 설정에서 언제든 설명서를 다시 볼 수 있어요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
@@ -8097,7 +8097,7 @@ if(!veil)return;
 function open(){veil.classList.add('on');var c=document.getElementById('manualClose');if(c)c.focus();}
 function close(){
   veil.classList.remove('on');
-  try{localStorage.setItem(SEEN_KEY,'1');localStorage.setItem(UPDATE_KEY,'2026-12-18-manual-v124');}catch(e){}
+  try{localStorage.setItem(SEEN_KEY,'1');localStorage.setItem(UPDATE_KEY,'2026-12-18-all93-v126');}catch(e){}
 }
 window.__openManual=open;
 document.getElementById('manualClose').addEventListener('click',close);
@@ -8113,6 +8113,250 @@ if(btn)btn.addEventListener('click',function(){
 var seen=null;
 try{seen=localStorage.getItem(SEEN_KEY);}catch(e){}
 if(!seen)setTimeout(open,700);
+})();
+</script>
+
+<style id="v126-style">
+.v126-banner{position:fixed;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:9998;max-width:560px;margin:0 auto;background:var(--ui-soft,#FFF3E2);color:var(--ui-text,#3B332E);border:1.5px solid var(--ui-main,#E8A87C);border-radius:18px;padding:12px 14px;box-shadow:0 8px 28px rgba(59,51,46,.18);font-size:13.5px;line-height:1.55;word-break:keep-all}
+.v126-banner b{display:block;font-size:14.5px;margin-bottom:2px}
+.v126-row{display:flex;gap:8px;margin-top:10px}
+.v126-btn{flex:1;min-height:44px;border-radius:999px;border:1.5px solid var(--ui-main,#E8A87C);background:var(--ui-soft,#FFF3E2);color:var(--ui-text,#3B332E);font:inherit;font-weight:700;cursor:pointer}
+.v126-btn.primary{background:var(--ui-point,#B94F6D);border-color:var(--ui-point,#B94F6D);color:#fff}
+.v126-pill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;max-width:92vw;background:var(--ui-point,#B94F6D);color:#fff;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(59,51,46,.22);word-break:keep-all;text-align:center}
+.v126-hint{margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--ui-text,#3B332E);opacity:.78;word-break:keep-all}
+.v126-clear{margin-top:10px;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ui-main,#E8A87C);background:var(--ui-soft,#FFF3E2);color:var(--ui-text,#3B332E);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.v126-draft-hint{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12.5px;color:var(--ui-text,#3B332E);opacity:.85}
+.v126-draft-hint button{min-height:32px;padding:2px 12px;border-radius:999px;border:1.5px solid var(--ui-main,#E8A87C);background:var(--ui-soft,#FFF3E2);color:var(--ui-text,#3B332E);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+</style>
+<script id="v126-all93">
+(function(){
+'use strict';
+/* v126: 백업 자동 안내 · 빈 화면 안내 · 입력 임시저장 · 검색 속도 · 오프라인 확인
+   숨기기 검토: 새 상단 버튼을 만들지 않음. 배너/알약은 필요할 때만 뜨고,
+   기존 백업 배너·설명서 팝업이 떠 있으면 양보함. 색은 기존 3색 토큰만 사용. */
+var path=location.pathname;
+var slug='app';
+['daily-log','home-inventory','tarot-diary','jeoseung-tarot','hyun-tarot'].forEach(function(s){if(path.indexOf(s)>=0)slug=s});
+if(path.indexOf('home-wish-share-2')>=0)slug='share2';
+else if(path.indexOf('home-wish-share')>=0)slug='share1';
+var DAY=86400000,now=Date.now();
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function visible(el){return !!(el&&el.getClientRects&&el.getClientRects().length)}
+function textOf(el){return (el&&el.textContent||'').replace(/\s+/g,' ').trim()}
+
+/* ---------- 오프라인 확인 ---------- */
+var pill=null,wasOffline=false;
+function showPill(msg,sticky){
+  if(!pill){pill=document.createElement('div');pill.className='v126-pill';pill.setAttribute('role','status');pill.dataset.v126='1';document.body.appendChild(pill)}
+  pill.textContent=msg;pill.style.display='block';
+  clearTimeout(pill._t);
+  if(!sticky)pill._t=setTimeout(function(){pill.style.display='none'},2600);
+}
+function offlineMsg(){
+  var cached=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  showPill(cached?'오프라인이에요 · 저장된 화면으로 열렸어요. 기록은 이 기기에 저장돼요':'오프라인이에요 · 기록은 이 기기에 저장돼요',true);
+}
+window.addEventListener('offline',function(){wasOffline=true;offlineMsg()});
+window.addEventListener('online',function(){if(wasOffline||pill){wasOffline=false;showPill('다시 연결됐어요',false)}});
+if(!navigator.onLine){wasOffline=true;setTimeout(offlineMsg,400)}
+
+/* ---------- 백업 자동 안내 ---------- */
+var BK='v126_last_backup_'+slug,SK='v126_backup_snooze_'+slug;
+function parseTime(v){
+  if(!v)return 0;
+  var n=Number(v);if(n>1e12)return n;if(n>1e9)return n*1000;
+  var m=String(v).match(/\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?/);
+  if(m){var t=Date.parse(m[0]);if(!isNaN(t))return t}
+  return 0;
+}
+function lastBackup(){
+  var best=parseTime(lsGet(BK));
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&/backup/i.test(k)&&k.indexOf('v126')<0){
+        var t=parseTime(localStorage.getItem(k));if(t>best)best=t;
+      }
+    }
+  }catch(e){}
+  return best;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button,a,[role="button"]');if(!b)return;
+  var t=textOf(b);
+  if(/불러오기|가져오기|설명서/.test(t))return;
+  if(/내보내기|백업하기|백업 다운로드|다운로드/.test(t)&&/백업|내보내기|기록|데이터/.test(t)){
+    lsSet(BK,String(Date.now()));
+    var bn=document.getElementById('v126BackupBanner');if(bn)bn.remove();
+  }
+},true);
+function maybeBackupBanner(){
+  if(document.getElementById('v126BackupBanner'))return;
+  var manual=document.getElementById('manualVeil');
+  if(manual&&manual.classList.contains('on')){setTimeout(maybeBackupBanner,4000);return}
+  var existing=document.getElementById('backupBanner');
+  if(existing&&visible(existing))return; /* 카마님 등 기존 배너와 중복 방지 */
+  if(parseTime(lsGet(SK))>now)return;
+  var last=lastBackup();
+  if(last&&now-last<14*DAY)return;
+  var days=last?Math.floor((now-last)/DAY):0;
+  var box=document.createElement('div');
+  box.id='v126BackupBanner';box.className='v126-banner';box.dataset.v126='1';box.setAttribute('role','status');
+  box.innerHTML='<b>💾 백업해 두면 안전해요</b>'+
+    (last?('마지막 백업이 '+days+'일 전이에요. '):'아직 백업 기록이 없어요. ')+
+    '기록은 이 기기에만 저장되니, 가끔 파일로 내보내 두세요.'+
+    '<div class="v126-row"><button type="button" class="v126-btn primary" id="v126GoBackup">설정에서 백업</button>'+
+    '<button type="button" class="v126-btn" id="v126Snooze">7일 뒤에</button></div>';
+  document.body.appendChild(box);
+  document.getElementById('v126Snooze').onclick=function(){lsSet(SK,String(Date.now()+7*DAY));box.remove()};
+  document.getElementById('v126GoBackup').onclick=function(){
+    lsSet(SK,String(Date.now()+DAY));box.remove();
+    var cands=document.querySelectorAll('button,[role="button"],a');
+    for(var i=0;i<cands.length;i++){
+      var t=textOf(cands[i]);
+      if(visible(cands[i])&&(/설정/.test(t)||t.indexOf('⚙')===0)){cands[i].click();return}
+    }
+  };
+}
+setTimeout(maybeBackupBanner,1600);
+
+/* ---------- 검색 속도 ---------- */
+function isSearch(el){
+  if(!el||el.tagName!=='INPUT')return false;
+  var s=((el.id||'')+' '+(el.className||'')+' '+(el.placeholder||'')).toLowerCase();
+  return el.type==='search'||s.indexOf('search')>=0||s.indexOf('검색')>=0;
+}
+function tuneSearch(){
+  document.querySelectorAll('input').forEach(function(el){
+    if(!isSearch(el))return;
+    el.setAttribute('inputmode','search');el.setAttribute('enterkeyhint','search');
+    el.setAttribute('autocomplete','off');el.setAttribute('spellcheck','false');
+  });
+  /* 화면 밖 이미지는 늦게 불러와 목록·검색 렌더를 가볍게 */
+  document.querySelectorAll('img:not([loading])').forEach(function(img){
+    try{if(img.getBoundingClientRect().top>innerHeight){img.loading='lazy';img.decoding='async'}}catch(e){}
+  });
+}
+var compEndAt=0,compTarget=null;
+document.addEventListener('compositionend',function(e){
+  if(!isSearch(e.target))return;
+  compEndAt=Date.now();compTarget=e.target;
+  e.target.dispatchEvent(new Event('input',{bubbles:true}));
+},true);
+document.addEventListener('input',function(e){
+  if(!isSearch(e.target))return;
+  if(e.isComposing){e.stopPropagation();return} /* 한글 조합 중 매 글자 재렌더 방지 */
+  if(e.isTrusted&&e.target===compTarget&&Date.now()-compEndAt<80)e.stopPropagation();
+},true);
+
+/* ---------- 빈 화면 안내 ---------- */
+function scanEmpty(){
+  tuneSearch();
+  var nodes=document.querySelectorAll('[class*="empty"],[class*="Empty"],[id*="empty"],[id*="Empty"]');
+  var searchVal='';
+  document.querySelectorAll('input').forEach(function(el){if(isSearch(el)&&el.value.trim())searchVal=el.value.trim()});
+  nodes.forEach(function(el){
+    if(el.dataset.v126||!visible(el))return;
+    var t=textOf(el);
+    if(!t||t.length>220)return;
+    if(!/없|비어|empty/i.test(t))return;
+    el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+    if(searchVal&&!el.querySelector('.v126-clear')){
+      var btn=document.createElement('button');
+      btn.type='button';btn.className='v126-clear';btn.dataset.v126='1';
+      btn.textContent='검색어 지우고 전체 보기';
+      btn.onclick=function(){
+        document.querySelectorAll('input').forEach(function(inp){
+          if(isSearch(inp)&&inp.value){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
+        });
+      };
+      el.appendChild(btn);
+    }else if(!searchVal&&!el.querySelector('.v126-hint')&&!/＋|\+|추가|적어|눌러|골라|검색어/.test(t)){
+      var hint=document.createElement('div');
+      hint.className='v126-hint';hint.dataset.v126='1';
+      hint.textContent='＋ 버튼으로 첫 기록을 추가해 보세요. 검색·필터가 걸려 있으면 지워 보세요.';
+      el.appendChild(hint);
+    }
+  });
+}
+
+/* ---------- 입력 임시저장 ---------- */
+var DRAFT_PREFIX='v126_draft_'+slug+'_';
+var EXCLUDE_IDS={recQuestion:1,recCards:1,recBody:1}; /* 저승이형 v125 임시저장과 중복 방지 */
+function isDraftField(el){
+  if(!el||el.readOnly||el.disabled)return false;
+  if(EXCLUDE_IDS[el.id])return false;
+  var s=((el.id||'')+' '+(el.className||'')+' '+(el.placeholder||'')).toLowerCase();
+  if(/search|검색|password|비밀번호|인증|코드/.test(s))return false;
+  if(el.tagName==='TEXTAREA')return true;
+  if(el.tagName!=='INPUT')return false;
+  if(el.type&&el.type!=='text')return false;
+  return !!el.closest('form,dialog,details,[class*="sheet"],[class*="modal"],[class*="dialog"],[id*="sheet"],[id*="modal"]');
+}
+function fieldKey(el){
+  var base=el.id||el.name||el.placeholder||'field';
+  return DRAFT_PREFIX+String(base).replace(/\s+/g,'_').slice(0,60);
+}
+var saveTimers={};
+function saveDraft(el){
+  var k=fieldKey(el);
+  clearTimeout(saveTimers[k]);
+  saveTimers[k]=setTimeout(function(){
+    if(el.value&&el.value.trim())lsSet(k,JSON.stringify({v:el.value,t:Date.now()}));
+    else lsDel(k);
+  },400);
+}
+function restoreDraft(el){
+  if(!isDraftField(el)||el.value.trim()||el.dataset.v126Restored)return;
+  var raw=lsGet(fieldKey(el));if(!raw)return;
+  try{
+    var o=JSON.parse(raw);
+    if(!o||!o.v||Date.now()-(o.t||0)>7*DAY){lsDel(fieldKey(el));return}
+    el.value=o.v;el.dataset.v126Restored='1';
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    if(!el.parentNode.querySelector('.v126-draft-hint')){
+      var hint=document.createElement('div');
+      hint.className='v126-draft-hint';hint.dataset.v126='1';
+      hint.innerHTML='<span>작성 중이던 내용을 불러왔어요.</span>';
+      var rm=document.createElement('button');rm.type='button';rm.textContent='지우기';
+      rm.onclick=function(){el.value='';lsDel(fieldKey(el));hint.remove();el.dispatchEvent(new Event('input',{bubbles:true}))};
+      hint.appendChild(rm);
+      el.parentNode.insertBefore(hint,el.nextSibling);
+      setTimeout(function(){if(hint.parentNode)hint.remove()},6000);
+    }
+  }catch(e){}
+}
+document.addEventListener('input',function(e){if(isDraftField(e.target))saveDraft(e.target)});
+document.addEventListener('focusin',function(e){restoreDraft(e.target)});
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button,[role="button"]');if(!b)return;
+  if(!/^(저장|기록 저장|추가|추가하기|기록 추가|등록|완료|저장하기)$/.test(textOf(b)))return;
+  setTimeout(function(){
+    document.querySelectorAll('textarea,input').forEach(function(el){
+      if(isDraftField(el)&&(!visible(el)||!el.value.trim()))lsDel(fieldKey(el));
+    });
+  },700);
+},true);
+window.addEventListener('beforeunload',function(){
+  var el=document.activeElement;
+  if(isDraftField(el)&&el.value.trim())lsSet(fieldKey(el),JSON.stringify({v:el.value,t:Date.now()}));
+});
+
+/* ---------- 초기 실행 + 변화 감시(디바운스) ---------- */
+function init(){
+  tuneSearch();scanEmpty();
+  document.querySelectorAll('textarea,input').forEach(function(el){if(visible(el))restoreDraft(el)});
+}
+var scanTimer=null;
+var mo=new MutationObserver(function(muts){
+  var onlyOurs=muts.every(function(m){return m.target&&m.target.dataset&&m.target.dataset.v126});
+  if(onlyOurs)return;
+  clearTimeout(scanTimer);scanTimer=setTimeout(scanEmpty,300);
+});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init();mo.observe(document.body,{childList:true,subtree:true})});
+else{init();mo.observe(document.body,{childList:true,subtree:true})}
 })();
 </script>
 </body>
