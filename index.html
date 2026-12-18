@@ -1646,7 +1646,7 @@ button:disabled,[aria-disabled="true"]{opacity:.45!important;cursor:default!impo
       <h2>🎀 캐릭터 옷장</h2>
       <button class="closebtn" id="oClose" type="button">닫기</button>
     </div>
-    <p class="sub">뽀송이의 계절 옷과 표정을 골라봐요. 눌러서 바로 입히고, 입고 있는 옷을 다시 누르면 벗겨져요.</p>
+    <p class="sub">뽀송이 옷을 골라봐요. 눌러서 바로 입히고, 입고 있는 옷을 다시 누르면 벗겨져요.</p>
     <div class="olabel" id="oCharLabel">🐰 뽀송이 옷장</div>
     <div class="ogrid" id="oGrid"></div>
   </div>
@@ -7663,7 +7663,7 @@ function renderWardrobe(){
     var cells=sec[1].map(function(c){
       var worn=(pose===c[0])||(xmasFixedV110()&&c[0]==='xmas')||(hanbokFixedV110()&&c[0]==='hanbok');
       var badge=(c[0]==='xmas'||c[0]==='hanbok')?'<span class="ppong-new">NEW</span>':'';
-      return '<button class="ppong-cell'+(worn?' on':'')+'" data-pose="'+c[0]+'" type="button" aria-label="뽀송이 '+c[1]+' 입히기">'+badge+'<img alt="" loading="lazy" decoding="async" src="'+IMG[c[0]]+'">'+c[1]+'</button>';
+      return '<button class="ppong-cell'+(worn?' on':'')+'" data-pose="'+c[0]+'" type="button" aria-label="뽀송이 '+c[1]+' 입히기">'+badge+'<img alt="" loading="lazy" decoding="async" src="'+IMG[c[0]]+'"><span class="ppong-name">'+c[1]+'</span></button>';
     }).join('');
     return '<div class="ppong-sec"><h3>'+sec[0]+'</h3><div class="ppong-grid">'+cells+'</div></div>';
   }).join('');
@@ -7771,7 +7771,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
 /* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
 (function(){try{
-  var UPDATE_VERSION='2026-12-18-all93-v126';
+  var UPDATE_VERSION='2026-12-18-trim-v128';
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
   if(!localStorage.getItem('share2_homeinv_manual_v124_seen'))return; /* 설명서 팝업이 먼저 */
@@ -7780,7 +7780,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='📖 백업·임시저장·오프라인 안내가 생겼어요!';
+  var h=document.createElement('div');h.textContent='🧹 화면이 가벼워졌어요! ✨ 보조 기능은 설정에 있어요.';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
   var p=document.createElement('p');p.textContent='⚙️ 설정에서 언제든 설명서를 다시 볼 수 있어요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
@@ -7933,7 +7933,7 @@ window.__v116Render=function(){var list=items();
 var GUIDE='<h3>👋 처음 오셨나요?</h3>'
  +'<div class="item"><b>내 방</b> — 가진 물건을 카테고리·브랜드별로 정리해요.<br><b>위시</b> — 갖고 싶은 것을 가격과 함께 모아둬요.<br><b>화장대</b> — 화장품과 조합을 기록해요.</div>'
  +'<div class="item">🎀 옷장에서 캐릭터 옷을 갈아입히면 테마 색도 함께 바뀌어요.<br>⚙️ 설정에서 백업 파일을 내보내고 불러올 수 있어요. 기록은 이 기기에만 저장돼요.</div>'
- +'<div class="muted">왼쪽 아래 ✨ 버튼에서 중복 검사와 가격 변동을 볼 수 있어요.</div>';
+ +'<div class="muted">⚙️ 설정의 ✨ 보조 기능에서 중복 검사와 가격 변동을 볼 수 있어요.</div>';
 var prevRender=window.__v116Render;
 window.__v116Render=function(){prevRender();var card=document.getElementById('v116Card');var div=document.createElement('div');div.innerHTML=GUIDE;card.insertBefore(div,card.firstChild);};
 var KEY='share2_homeinv_guide_v116';
@@ -8038,7 +8038,7 @@ window.__v116Render=function(){
       <ul>
         <li>가진 물건을 카테고리·브랜드·캐릭터·시리즈로 나눠 정리해요. 필터 버튼을 눌러 골라 보세요.</li>
         <li>정리 상태(유지·고민 중·중복·버릴 예정 등)를 표시하면 비울 물건을 골라내기 쉬워요.</li>
-        <li>왼쪽 아래 <b>✨ 버튼</b>에서 중복 의심 항목과 가격 변동을 확인할 수 있어요. 중복이 아니면 「✓ 중복 아님」을 눌러 주세요.</li>
+        <li>⚙️ 설정의 <b>✨ 보조 기능</b>에서 중복 의심 항목과 가격 변동을 확인할 수 있어요. 중복이 아니면 「✓ 중복 아님」을 눌러 주세요.</li>
       </ul>
     </details>
     <details>
@@ -8046,7 +8046,7 @@ window.__v116Render=function(){
       <ul>
         <li>갖고 싶은 것을 가격·링크와 함께 모아둬요.</li>
         <li>상태는 <b>찜 · 구매 완료 · 패스</b>로 바꿀 수 있어요.</li>
-        <li>가격을 수정하면 변동 기록이 쌓여 ✨ 버튼에서 볼 수 있어요.</li>
+        <li>가격을 수정하면 변동 기록이 쌓여 ⚙️ 설정의 ✨ 보조 기능에서 볼 수 있어요.</li>
       </ul>
     </details>
     <details>
@@ -8097,7 +8097,7 @@ if(!veil)return;
 function open(){veil.classList.add('on');var c=document.getElementById('manualClose');if(c)c.focus();}
 function close(){
   veil.classList.remove('on');
-  try{localStorage.setItem(SEEN_KEY,'1');localStorage.setItem(UPDATE_KEY,'2026-12-18-all93-v126');}catch(e){}
+  try{localStorage.setItem(SEEN_KEY,'1');localStorage.setItem(UPDATE_KEY,'2026-12-18-trim-v128');}catch(e){}
 }
 window.__openManual=open;
 document.getElementById('manualClose').addEventListener('click',close);
@@ -8359,5 +8359,160 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else{init();mo.observe(document.body,{childList:true,subtree:true})}
 })();
 </script>
+
+<style id="v128-style">
+#v116Fab{display:none!important}
+.v128-box{margin:14px 0;padding:12px;border:1.5px solid var(--ui-main,#E8A87C);border-radius:18px;background:var(--ui-soft,#FFF3E2);color:var(--ui-text,#3B332E)}
+.v128-btn{width:100%;min-height:48px;border-radius:999px;border:1.5px solid var(--ui-point,#B94F6D);background:var(--ui-point,#B94F6D);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.v128-note{margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--ui-text,#3B332E);opacity:.78;word-break:keep-all}
+.v128-stats-toggle{display:inline-flex;align-items:center;min-height:44px;margin:10px 0 2px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ui-main,#E8A87C);background:var(--ui-soft,#FFF3E2);color:var(--ui-text,#3B332E);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+body:not(.v128-stats-open) .v128-fold{display:none!important}
+</style>
+<script id="v128-trim">
+(function(){
+'use strict';
+var path=location.pathname,slug='app';
+['daily-log','home-inventory','tarot-diary','jeoseung-tarot','hyun-tarot'].forEach(function(s){if(path.indexOf(s)>=0)slug=s});
+if(path.indexOf('home-wish-share-2')>=0)slug='share2';
+else if(path.indexOf('home-wish-share')>=0)slug='share1';
+var DESC={
+ 'daily-log':'이번 주 요약과 백업 안내를 여기서 볼 수 있어요. 통계 탭과 겹치는 요약이라 첫 화면에서는 숨겼어요.',
+ 'home-inventory':'중복 검사와 가격 변동을 여기서 볼 수 있어요.',
+ 'share1':'중복 검사와 가격 변동을 여기서 볼 수 있어요.',
+ 'share2':'중복 검사·가격 변동과 뽀송이 한마디를 여기서 볼 수 있어요.',
+ 'tarot-diary':'스프레드 템플릿을 여기서 볼 수 있어요.',
+ 'jeoseung-tarot':'월별 보기와 태그를 여기서 볼 수 있어요.',
+ 'hyun-tarot':'즐겨찾기와 태그를 여기서 볼 수 있어요.',
+ 'app':'보조 기능을 여기서 볼 수 있어요.'
+};
+function byId(id){return document.getElementById(id)}
+function closeSettings(){
+  var dlg=byId('setDlg');
+  if(dlg&&dlg.open&&dlg.close)dlg.close();
+  ['settingsClose','settingsCloseBtn'].forEach(function(id){var b=byId(id);if(b)b.click()});
+  var title=byId('sheetTitle'),wrap=byId('sheetwrap'),close=byId('sheetClose');
+  if(title&&wrap&&close&&title.textContent.trim()==='설정'&&wrap.classList.contains('open'))close.click();
+}
+function openAux(){
+  closeSettings();
+  setTimeout(function(){
+    if(window.__v116Render)window.__v116Render();
+    else{var fab=byId('v116Fab');if(fab)fab.click()}
+  },60);
+}
+function makeBox(){
+  var box=document.createElement('div');
+  box.id='v128AuxBox';box.className='v128-box';box.dataset.v128='1';
+  var btn=document.createElement('button');
+  btn.type='button';btn.id='v128AuxBtn';btn.className='v128-btn';
+  btn.textContent='✨ 보조 기능 열기';
+  btn.setAttribute('aria-label','보조 기능 열기');
+  btn.addEventListener('click',openAux);
+  var note=document.createElement('div');
+  note.className='v128-note';note.textContent=DESC[slug]||DESC.app;
+  box.appendChild(btn);box.appendChild(note);
+  return box;
+}
+function insertAfter(ref,node){
+  if(ref&&ref.parentNode)ref.parentNode.insertBefore(node,ref.nextSibling);
+  else if(ref)ref.appendChild(node);
+}
+function injectSettings(){
+  if(byId('v128AuxBox'))return;
+  var box=makeBox(),done=false;
+  var veil=document.querySelector('#settingsVeil .sheet');
+  if(veil){insertAfter(veil.querySelector('.manual-settings-box')||veil.querySelector('.sheet-head'),box);done=true}
+  if(!done){
+    var modal=document.querySelector('#settingsModal .level-modal-card');
+    if(modal){insertAfter(modal.firstElementChild,box);done=true}
+  }
+  if(!done){
+    var dlg=document.querySelector('#setDlg .sheet');
+    if(dlg){var btns=dlg.querySelector('.btns');if(btns)dlg.insertBefore(box,btns);else dlg.appendChild(box);done=true}
+  }
+  if(!done){
+    var more=document.querySelector('#sheetSettings .scr-body');
+    if(more){more.appendChild(box);done=true}
+  }
+  if(!done){
+    var title=byId('sheetTitle'),body=byId('sheetBody');
+    if(title&&body&&title.textContent.trim()==='설정'){body.appendChild(box);done=true}
+  }
+}
+function foldToggle(label,beforeEl){
+  if(byId('v128StatsToggle')||!beforeEl||!beforeEl.parentNode)return;
+  var btn=document.createElement('button');
+  btn.type='button';btn.id='v128StatsToggle';btn.className='v128-stats-toggle';
+  btn.dataset.v128='1';btn.setAttribute('aria-expanded','false');
+  btn.textContent=label+' 보기 ▾';
+  btn.addEventListener('click',function(){
+    var open=document.body.classList.toggle('v128-stats-open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=label+(open?' 접기 ▴':' 보기 ▾');
+  });
+  beforeEl.parentNode.insertBefore(btn,beforeEl);
+}
+function setupFold(){
+  if(slug==='home-inventory'||slug==='share1'||slug==='share2'){
+    var stats=byId('stats');
+    if(stats){stats.classList.add('v128-fold');foldToggle('📊 상태 통계',stats)}
+  }else if(slug==='tarot-diary'){
+    var monthly=byId('monthlyStats'),reading=byId('readingStats');
+    if(monthly)monthly.classList.add('v128-fold');
+    if(reading)reading.classList.add('v128-fold');
+    foldToggle('📊 통계',monthly||reading);
+  }else if(slug==='jeoseung-tarot'){
+    var hist=byId('histStats'),toggle=byId('btnCardStats');
+    if(hist)hist.classList.add('v128-fold');
+    if(toggle&&!toggle.dataset.v128Sync){
+      toggle.dataset.v128Sync='1';
+      toggle.addEventListener('click',function(){
+        setTimeout(function(){
+          document.body.classList.toggle('v128-stats-open',toggle.getAttribute('aria-expanded')==='true');
+        },0);
+      });
+    }
+  }
+  /* daily-log: ✨ weekly summary duplicates the stats tab, so it now lives
+     only in settings. hyun-tarot has no duplicate stats section. */
+}
+function init(){injectSettings();setupFold()}
+var timer=null;
+var mo=new MutationObserver(function(){
+  clearTimeout(timer);timer=setTimeout(init,200);
+});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){init();mo.observe(document.body,{childList:true,subtree:true})});
+else{init();mo.observe(document.body,{childList:true,subtree:true})}
+})();
+</script>
+<style id="ppong-wardrobe-v129">
+/* ppong-wardrobe-v129: 다른 앱 옷장과 통일.
+   #oGrid는 섹션(사계절/기념일)을 세로로 쌓는 블록으로 바꾸고,
+   카드는 섹션 안에서 2열·정사각에 가깝게. */
+#oVeil #oGrid{display:block!important}
+#oVeil .ppong-sec{margin:0 0 18px!important}
+#oVeil .ppong-sec:last-child{margin-bottom:2px!important}
+#oVeil .ppong-sec h3{margin:0 0 8px!important;font-size:14px!important;font-weight:800!important;color:var(--ink)!important}
+#oVeil .ppong-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+#oVeil .ppong-cell{position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  aspect-ratio:1/1.02!important;min-height:0!important;padding:10px!important;
+  border:1px solid var(--line)!important;border-radius:16px!important;
+  background:var(--card)!important;color:var(--ink)!important;
+  font:inherit!important;cursor:pointer!important;overflow:hidden!important;text-align:center!important}
+#oVeil .ppong-cell.on{border-color:var(--coral)!important;background:var(--coral-soft)!important;
+  box-shadow:0 0 0 2px var(--coral-soft) inset!important}
+#oVeil .ppong-cell img{width:100%!important;height:auto!important;flex:1 1 auto!important;min-height:0!important;
+  aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;
+  border-radius:12px!important;display:block!important}
+#oVeil .ppong-name{font-size:13.5px!important;font-weight:700!important;line-height:1.25!important;
+  word-break:keep-all!important;text-align:center!important}
+#oVeil .ppong-cell .ppong-new{top:6px!important;left:6px!important}
+#oVeil .ppong-cell.on::after{content:"\2713  입고 있음"!important;position:absolute!important;
+  top:6px!important;right:6px!important;z-index:2!important;width:auto!important;height:auto!important;
+  display:block!important;background:var(--coral-deep)!important;color:#fff!important;
+  font-size:12.5px!important;font-weight:700!important;line-height:1.4!important;
+  padding:2px 8px!important;border-radius:999px!important;pointer-events:none!important}
+</style>
 </body>
 </html>
