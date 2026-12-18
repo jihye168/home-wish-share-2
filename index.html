@@ -1660,6 +1660,10 @@ button:disabled,[aria-disabled="true"]{opacity:.45!important;cursor:default!impo
       <h2>⚙️ 설정</h2>
       <button class="closebtn" id="settingsClose" type="button">닫기</button>
     </div>
+    <div class="manual-settings-box">
+      <button id="manualOpenBtn" type="button" aria-label="사용 설명서 보기">사용 설명서 보기</button>
+      <p class="manual-settings-note">처음 쓰는 법부터 백업까지, 언제든 다시 볼 수 있어요.</p>
+    </div>
     <div class="backup-box" style="margin-top:0;">
       <div class="backup-title">💾 통합 백업</div>
       <div class="backup-note"><span class="last-backup">마지막 백업 기록이 없어요</span> · 물건·위시·예산·테마를 한 파일로 저장해요</div>
@@ -7767,17 +7771,18 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
 /* 업데이트 알림 팝업: 새 기능·옷 추가 시 UPDATE_VERSION과 문구만 바꾸면 한 번만 떠요. */
 (function(){try{
-  var UPDATE_VERSION='2026-12-18-uiux-v123';
+  var UPDATE_VERSION='2026-12-18-manual-v124';
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
+  if(!localStorage.getItem('share2_homeinv_manual_v124_seen'))return; /* 설명서 팝업이 먼저 */
   var veil=document.createElement('div');
   veil.setAttribute('role','dialog');veil.setAttribute('aria-modal','true');veil.setAttribute('aria-label','업데이트 알림');
   veil.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(60,40,30,.45)';
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='🧭 화면이 더 보기 편해졌어요!';
+  var h=document.createElement('div');h.textContent='📖 사용 설명서가 생겼어요!';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
-  var p=document.createElement('p');p.textContent='갸루·온천·크리스마스·한복 테마는 전용 배경과 색을 유지해요.';
+  var p=document.createElement('p');p.textContent='⚙️ 설정에서 언제든 설명서를 다시 볼 수 있어요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
   var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center';
   function close(){try{localStorage.setItem(UPDATE_KEY,UPDATE_VERSION);}catch(e){}
@@ -7785,10 +7790,10 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   var ok=document.createElement('button');ok.type='button';ok.textContent='확인';
   ok.style.cssText='min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:var(--ink-soft,#666);font:inherit;font-weight:700;cursor:pointer';
   ok.addEventListener('click',close);
-  var go=document.createElement('button');go.type='button';go.textContent='확인했어요';
+  var go=document.createElement('button');go.type='button';go.textContent='설명서 보기';
   go.style.cssText='min-height:44px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--coral,#f2a0b5);background:var(--coral-soft,#ffeef3);color:var(--coral-deep,#c2506e);font:inherit;font-weight:800;cursor:pointer';
   go.addEventListener('click',function(){close();
-    var b=document.getElementById('wardrobeBtn');if(b)b.click();});
+    if(window.__openManual)window.__openManual();});
   row.appendChild(ok);row.appendChild(go);
   card.appendChild(h);card.appendChild(p);card.appendChild(row);veil.appendChild(card);
   veil.addEventListener('click',function(e){if(e.target===veil)close();});
@@ -7932,7 +7937,7 @@ var GUIDE='<h3>👋 처음 오셨나요?</h3>'
 var prevRender=window.__v116Render;
 window.__v116Render=function(){prevRender();var card=document.getElementById('v116Card');var div=document.createElement('div');div.innerHTML=GUIDE;card.insertBefore(div,card.firstChild);};
 var KEY='share2_homeinv_guide_v116';
-if(!localStorage.getItem(KEY)){
+if(false){ /* manual-v124: 첫 방문 안내는 사용 설명서가 대신해요 */
  setTimeout(function(){V.open(GUIDE+'<div class="row"><button type="button" id="v116GuideOk">알겠어요</button></div>');
   document.getElementById('v116GuideOk').onclick=function(){try{localStorage.setItem(KEY,'1');}catch(e){}V.close();};},600);
 }
@@ -7994,6 +7999,120 @@ window.__v116Render=function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tidy);
   else tidy();
+})();
+</script>
+
+<style id="manual-v124-style">
+#manualVeil{position:fixed;inset:0;z-index:10001;display:none;align-items:flex-end;justify-content:center;background:rgba(60,40,30,.45)}
+#manualVeil.on{display:flex}
+#manualCard{width:100%;max-width:560px;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card,#fff);color:var(--ink,#3B332E);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.25);font-size:14.5px;line-height:1.6;word-break:keep-all}
+#manualCard h2{margin:0 0 4px;font-size:20px;font-weight:800}
+#manualCard .manual-sub{margin:0 0 14px;color:var(--ink-soft,#8a7a70);font-size:13.5px}
+#manualCard details{border:1.5px solid var(--line,#eee);border-radius:16px;padding:12px 14px;margin:8px 0;background:var(--paper,#FFFBF3)}
+#manualCard summary{font-weight:800;font-size:15px;cursor:pointer;min-height:32px;display:flex;align-items:center}
+#manualCard details p,#manualCard details li{font-size:14px;line-height:1.65}
+#manualCard ul{margin:6px 0 2px;padding-left:18px}
+#manualCard li{margin:3px 0}
+#manualCard b{font-weight:800}
+#manualClose{width:100%;min-height:48px;margin-top:14px;border-radius:999px;border:1.5px solid var(--coral,#f2a0b5);background:var(--coral-soft,#ffeef3);color:var(--coral-deep,#c2506e);font:inherit;font-weight:800;cursor:pointer}
+#manualOpenBtn{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--coral,#f2a0b5);background:var(--coral-soft,#ffeef3);color:var(--coral-deep,#c2506e);font:inherit;font-weight:800;cursor:pointer}
+.manual-settings-box{margin-bottom:12px}
+.manual-settings-note{margin:6px 2px 0;font-size:12.5px;color:var(--ink-soft,#8a7a70);line-height:1.5;word-break:keep-all}
+</style>
+
+<div id="manualVeil" role="dialog" aria-modal="true" aria-label="사용 설명서">
+  <div id="manualCard">
+    <h2>📖 사용 설명서</h2>
+    <p class="manual-sub">뽀송이와 함께 내 방 물건, 위시, 화장품을 한곳에 정리하는 앱이에요. 아래 항목을 눌러 펼쳐 보세요. 이 설명서는 ⚙️ 설정에서 언제든 다시 볼 수 있어요.</p>
+    <details open>
+      <summary>🚀 시작하기</summary>
+      <ul>
+        <li>아래 탭에서 <b>내 방 · 위시 · 화장대</b>를 오가요.</li>
+        <li>오른쪽 아래 <b>+ 버튼</b>으로 물건·위시·화장품을 추가해요.</li>
+        <li>카드를 누르면 자세한 정보와 수정·삭제 버튼이 펼쳐져요.</li>
+        <li>검색창에 이름을 치면 바로 찾을 수 있어요.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🏠 내 방</summary>
+      <ul>
+        <li>가진 물건을 카테고리·브랜드·캐릭터·시리즈로 나눠 정리해요. 필터 버튼을 눌러 골라 보세요.</li>
+        <li>정리 상태(유지·고민 중·중복·버릴 예정 등)를 표시하면 비울 물건을 골라내기 쉬워요.</li>
+        <li>왼쪽 아래 <b>✨ 버튼</b>에서 중복 의심 항목과 가격 변동을 확인할 수 있어요. 중복이 아니면 「✓ 중복 아님」을 눌러 주세요.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🛍️ 위시</summary>
+      <ul>
+        <li>갖고 싶은 것을 가격·링크와 함께 모아둬요.</li>
+        <li>상태는 <b>찜 · 구매 완료 · 패스</b>로 바꿀 수 있어요.</li>
+        <li>가격을 수정하면 변동 기록이 쌓여 ✨ 버튼에서 볼 수 있어요.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>💄 화장대</summary>
+      <ul>
+        <li>화장품을 품목별·브랜드별·컬러별로 볼 수 있어요.</li>
+        <li>오늘의 조합을 만들어 저장하고, 퍼스널컬러를 고르면 어울리는 제품이 추천돼요.</li>
+        <li>사용기한을 넣어 두면 임박한 제품을 알려줘요.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>🎀 옷장·테마</summary>
+      <ul>
+        <li>상단 <b>계절 테마</b> 버튼을 누르면 봄·여름·가을·겨울 색으로 바꿀 수 있어요. 테마는 색만 바뀌고 옷은 그대로예요.</li>
+<li><b>🎀 옷장</b>에서 옷을 누르면 바로 입혀지고, 입고 있는 옷을 다시 누르면 벗겨져요. 사계절 옷과 크리스마스·한복 옷이 있어요.</li>
+<li>크리스마스(12/24~25)와 설날·신정에는 해당 옷이 자동으로 고정돼요.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>💾 백업 (중요!)</summary>
+      <ul>
+        <li>기록은 <b>이 기기 안에만</b> 저장돼요. 서버에 올라가지 않아요.</li>
+        <li>⚙️ 설정에서 <b>통합 백업 내보내기</b>로 파일 하나에 저장해 두세요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 꼭 백업하세요.</li>
+        <li>새 기기에서는 같은 설정에서 <b>백업 불러오기</b>로 복원해요.</li>
+        <li>홈 화면에 추가해 두면 앱처럼 바로 열 수 있어요. (브라우저 공유 메뉴 → 홈 화면에 추가)</li>
+      </ul>
+    </details>
+    <details>
+      <summary>❓ 자주 묻는 것</summary>
+      <ul>
+        <li><b>다른 기기에서도 보이나요?</b> 아니요. 기기마다 따로 저장되니, 옮길 땐 백업 파일을 이용해 주세요.</li>
+        <li><b>기록이 사라졌어요.</b> 브라우저 데이터 삭제나 시크릿 모드에서는 기록이 남지 않아요. 백업 파일이 있으면 복원할 수 있어요.</li>
+        <li><b>실수로 지웠어요.</b> 삭제 직후 뜨는 되돌리기 버튼을 누르면 복구돼요.</li>
+        <li><b>인터넷 없이도 되나요?</b> 한 번 열어 본 뒤에는 오프라인에서도 열려요.</li>
+      </ul>
+    </details>
+    <button id="manualClose" type="button">알겠어요, 시작하기</button>
+  </div>
+</div>
+
+<script id="manual-v124-js">
+(function(){
+'use strict';
+var SEEN_KEY='share2_homeinv_manual_v124_seen';
+var UPDATE_KEY='share2_homeinv_update_seen';
+var veil=document.getElementById('manualVeil');
+if(!veil)return;
+function open(){veil.classList.add('on');var c=document.getElementById('manualClose');if(c)c.focus();}
+function close(){
+  veil.classList.remove('on');
+  try{localStorage.setItem(SEEN_KEY,'1');localStorage.setItem(UPDATE_KEY,'2026-12-18-manual-v124');}catch(e){}
+}
+window.__openManual=open;
+document.getElementById('manualClose').addEventListener('click',close);
+veil.addEventListener('click',function(e){if(e.target===veil)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&veil.classList.contains('on'))close();});
+var btn=document.getElementById('manualOpenBtn');
+if(btn)btn.addEventListener('click',function(){
+  var sv=document.getElementById('settingsVeil');
+  if(sv)sv.classList.remove('show');
+  open();
+});
+/* 처음 방문(설명서 미확인)이면 한 번만 자동으로 열어요. 기존 사용자도 이번에 한 번 봐요. */
+var seen=null;
+try{seen=localStorage.getItem(SEEN_KEY);}catch(e){}
+if(!seen)setTimeout(open,700);
 })();
 </script>
 </body>
