@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><link rel="preload" href="./fonts/Paperlogy-4Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="./fonts/Paperlogy-7Bold.woff2" as="font" type="font/woff2" crossorigin><style id="critical-v119">@font-face{font-family:'Paperlogy';src:url('./fonts/Paperlogy-4Regular.woff2') format('woff2');font-weight:100 500;font-style:normal;font-display:swap}@font-face{font-family:'Paperlogy';src:url('./fonts/Paperlogy-7Bold.woff2') format('woff2');font-weight:600 900;font-style:normal;font-display:swap}html{background:var(--pre-bg,#FDF8F0)}body{margin:0;background:var(--pre-bg,#FDF8F0);font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}@media (prefers-color-scheme:dark){html{background:var(--pre-bg,#201B17)}body{background:var(--pre-bg,#201B17)}}</style><script> (function(){try{
 var dark=matchMedia('(prefers-color-scheme: dark)').matches;
-var paper={base:['#FFFBF3','#211D1A'],spring:['#fdf1f4','#26181e'],summer:['#eef8f4','#142420'],autumn:['#faf3e8','#251c13'],winter:['#eef4fb','#16202c'],xmas:['#FFF7ED','#2A1E20'],hanbok:['#FFF8EE','#2A1E22']};
+var paper={base:['#FFFBF3','#211D1A'],spring:['#fdf1f4','#26181e'],summer:['#eef8f4','#142420'],autumn:['#faf3e8','#251c13'],winter:['#eef4fb','#16202c'],xmas:['#FFF7ED','#2A1E20'],hanbok:['#FFF8EE','#2A1E22'],halloween:['#FFF4E5','#241A24']};
 var t=localStorage.getItem('share2_ppong_theme')||localStorage.getItem('share2_ppong_season');
 if(!paper[t])t='base';if(t==='winter'&&!localStorage.getItem('share2_ppong_base_theme_v171'))t='base';
 var pose0=localStorage.getItem('share2_ppong_pose')||'';
@@ -986,6 +986,15 @@ body[data-xmas="true"]{
   --ui-bg:#FFF7ED;--ui-card:#FFFCF5;--ui-text:#40261F;
   --ui-main:var(--coral);--ui-point:var(--coral-deep);--ui-soft:var(--coral-soft);
   background-color:#FFF7ED!important}
+body[data-halloween="true"]{
+  --paper:#FFF4E5!important;--paper-2:#FFE3C2!important;--card:#FFFCF5!important;
+  --ink:#433126!important;--ink-soft:#433126!important;--ink-faint:#433126!important;
+  --line:#F0D2B5!important;--bg:#FFF4E5!important;--gyaru-bg:#FFE3C2!important;
+  --coral:#E67E22!important;--coral-soft:#FDEBD7!important;--coral-deep:#B85C14!important;
+  --card-edge:color-mix(in srgb,var(--coral) 42%,var(--line))!important;
+  --ui-bg:#FFF4E5;--ui-card:#FFFCF5;--ui-text:#433126;
+  --ui-main:var(--coral);--ui-point:var(--coral-deep);--ui-soft:var(--coral-soft);
+  background-color:#FFF4E5!important}
 @media (prefers-color-scheme:dark){
   body[data-gyaru="true"]{--gyaru-bg:#241f12!important;--ui-bg:#241f12}
   body[data-gyaru="true"][data-theme="chiikawa"]{--gyaru-bg:#2b1a22!important;--ui-bg:#2b1a22}
@@ -1007,6 +1016,12 @@ body[data-xmas="true"]{
     --ink:#F7EADF!important;--ink-soft:#F7EADF!important;--ink-faint:#F7EADF!important;
     --line:#513A3E!important;--bg:#2A1E20!important;--gyaru-bg:#3A2A2E!important;
     --ui-bg:#2A1E20;--ui-card:#35262A;--ui-text:#F7EADF;background-color:#2A1E20!important}
+  body[data-halloween="true"]{
+    --paper:#241A24!important;--paper-2:#332333!important;--card:#2E2230!important;
+    --ink:#F7EADF!important;--ink-soft:#F7EADF!important;--ink-faint:#F7EADF!important;
+    --line:#513D4A!important;--bg:#241A24!important;--gyaru-bg:#332333!important;
+    --coral:#F0A35E!important;--coral-soft:#453044!important;--coral-deep:#FFC38A!important;
+    --ui-bg:#241A24;--ui-card:#2E2230;--ui-text:#F7EADF;background-color:#241A24!important}
 }
 
  
@@ -1249,6 +1264,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
       <button class="char-pick" data-theme-pick="winter" type="button" aria-label="테마 ❄️ 겨울" title="겨울">❄️</button>
       <button class="char-pick" data-theme-pick="xmas" type="button" aria-label="테마 🎄 크리스마스" title="크리스마스">🎄</button>
       <button class="char-pick" data-theme-pick="hanbok" type="button" aria-label="테마 🪁 설날" title="설날">🪁</button>
+      <button class="char-pick" data-theme-pick="halloween" type="button" aria-label="테마 🎃 할로윈" title="할로윈">🎃</button>
           </div>
     <button class="compact-btn" id="compactToggle" type="button" aria-pressed="false" aria-label="상단 접기 펼치기">접기</button>
     <button class="compact-btn" id="settingsBtn" type="button" aria-label="설정 열기">⚙️ 설정</button>
@@ -2467,6 +2483,8 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     else document.body.removeAttribute('data-xmas');
     if(pt === 'hanbok') document.body.setAttribute('data-hanbok', 'true');
     else document.body.removeAttribute('data-hanbok');
+    if(pt === 'halloween') document.body.setAttribute('data-halloween', 'true');
+    else document.body.removeAttribute('data-halloween');
   }
 
   function applyTheme(t, persist){
@@ -7527,6 +7545,12 @@ body[data-theme][data-season][data-hanbok="true"]{--paper:#2A1E22;--paper-2:#3A2
 body[data-theme][data-season][data-hanbok="true"],body[data-gyaru="true"][data-theme][data-season][data-hanbok="true"]{background-color:#2A1E22!important}
 }
  
+body[data-theme][data-season][data-halloween="true"]{--paper:#FFF4E5;--paper-2:#FFE3C2;--card:#FFFCF5;--line:#F0D2B5;--ink:#433126;--ink-soft:#7A5A43;--ink-faint:#AE8B6F;--coral:#E67E22;--coral-soft:#FDEBD7;--coral-deep:#B85C14;--bg:#FFF4E5;--gyaru-bg:#FFE3C2}
+body[data-theme][data-season][data-halloween="true"],body[data-gyaru="true"][data-theme][data-season][data-halloween="true"]{background-color:#FFF4E5!important;background-image:radial-gradient(circle,rgba(230,126,34,.16) 2px,transparent 2.6px),radial-gradient(circle,rgba(107,70,140,.13) 2px,transparent 2.6px)!important;background-size:28px 28px!important;background-position:0 0,14px 14px!important;background-repeat:repeat!important;background-attachment:fixed!important}
+@media (prefers-color-scheme:dark){
+body[data-theme][data-season][data-halloween="true"]{--paper:#241A24;--paper-2:#332333;--card:#2E2230;--line:#513D4A;--ink:#F7EADF;--ink-soft:#C9A98F;--ink-faint:#A08068;--coral:#F0A35E;--coral-soft:#453044;--coral-deep:#FFC38A;--bg:#241A24;--gyaru-bg:#332333}
+body[data-theme][data-season][data-halloween="true"],body[data-gyaru="true"][data-theme][data-season][data-halloween="true"]{background-color:#241A24!important}
+}
 .hero .mascot,.mascot,body[data-gyaru="true"] .mascot{
   background:transparent!important;border:none!important;box-shadow:none!important;
   filter:none!important;outline:none!important;border-radius:0!important;overflow:visible!important}
@@ -7877,7 +7901,7 @@ var SEASONS={spring:{label:'🌸 봄',img:'spring',line:'계절이 바뀌면 제
  
 var THEMES={base:{label:'✨ 기본',chip:'✨'},spring:{label:'🌸 봄',chip:'🌸'},summer:{label:'🍉 여름',chip:'🍉'},
  autumn:{label:'🍂 가을',chip:'🍂'},winter:{label:'❄️ 겨울',chip:'❄️'},
-  xmas:{label:'🎄 크리스마스',chip:'🎄'},hanbok:{label:'🪁 설날',chip:'🪁'}};
+  xmas:{label:'🎄 크리스마스',chip:'🎄'},hanbok:{label:'🪁 설날',chip:'🪁'},halloween:{label:'🎃 할로윈',chip:'🎃'}};
 var QUOTES=['킁킁, 오셨어요? 귀 쫑긋 세우고 기다렸어요.','안녕하세요! 오늘은 뭐부터 둘러볼까요?','깡총! 방이 한결 가벼워졌어요.','하나씩만 해도 충분해요. 천천히 해요.','오늘은 어떤 얼굴로 깡총 나가볼까요?','볼터치는 저처럼 살구색 어때요?','오늘은 어떤 옷 입혀주실 거예요?','킁킁, 새 물건 냄새가 나요. 위시에 넣어둘까요?'];
 var theme=localStorage.getItem('share2_ppong_theme')||localStorage.getItem('share2_ppong_season')||'base';
 if(!THEMES[theme])theme='base';
@@ -7907,6 +7931,8 @@ function render(line){
    else document.body.removeAttribute('data-xmas');
    if(theme==='hanbok') document.body.setAttribute('data-hanbok','true');
   else document.body.removeAttribute('data-hanbok');
+   if(theme==='halloween') document.body.setAttribute('data-halloween','true');
+  else document.body.removeAttribute('data-halloween');
    document.body.removeAttribute('data-onsen');
    document.body.removeAttribute('data-gyaru');
   var box=document.getElementById('mascotBox');
@@ -7923,7 +7949,7 @@ function buildThemes(){
   list.classList.add('ppong-seasons'); list.removeAttribute('style');
   list.setAttribute('aria-label','테마 색 선택');
   list.innerHTML=Object.keys(THEMES).map(function(k){
-    var special=(k==='xmas'||k==='hanbok');
+    var special=(k==='xmas'||k==='hanbok'||k==='halloween');
     var selected=(k===theme);
     var hint=(special&&selected)?', 다시 누르면 기본 테마로 돌아가기':'';
     return '<button class="char-pick'+(selected?' on':'')+'" data-theme-pick="'+k+'" type="button" aria-pressed="'+(selected?'true':'false')+'" aria-label="테마 '+THEMES[k].label+hint+'" title="'+THEMES[k].label.replace(/^\S+\s/,'')+(hint?' · 다시 누르면 기본 테마':'')+'">'+THEMES[k].chip+'</button>';
@@ -7932,7 +7958,7 @@ function buildThemes(){
     b.addEventListener('click',function(e){
       e.stopPropagation();
       var picked=b.dataset.themePick;
-      var special=(picked==='xmas'||picked==='hanbok');
+      var special=(picked==='xmas'||picked==='hanbok'||picked==='halloween');
       var returning=(special&&theme===picked);
       if(returning){
         theme='base';
@@ -8096,7 +8122,7 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
 
  
 (function(){try{
-  var UPDATE_VERSION='2026-12-20-ppong-hat-ear-covers-v188';
+  var UPDATE_VERSION='2026-12-20-ppong-halloween-theme-v192';
   window.__UPDATE_VERSION=UPDATE_VERSION;
   var UPDATE_KEY='share2_homeinv_update_seen';
   if(localStorage.getItem(UPDATE_KEY)===UPDATE_VERSION)return;
@@ -8107,9 +8133,9 @@ render(hour>=22||hour<5 ? '늦었어요. 오늘은 여기까지만 해요.' : QU
   try{localStorage.setItem(UPDATE_KEY,UPDATE_VERSION);}catch(e){}  
   var card=document.createElement('div');
   card.style.cssText='max-width:320px;width:100%;background:var(--card,#fff);color:var(--ink,#333);border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25);border:1.5px solid var(--line,#eee)';
-  var h=document.createElement('div');h.textContent='🎀 옷을 고쳤어요!';
+  var h=document.createElement('div');h.textContent='🎃 할로윈 테마가 생겼어요!';
   h.style.cssText='font-size:18px;font-weight:800;margin-bottom:8px;word-break:keep-all';
-  var p=document.createElement('p');p.textContent='모든 모자가 귀 모양대로 귀를 덮게 고쳤어요. 귀를 지우지 않고 모자 속에 쏙 들어가요.';
+  var p=document.createElement('p');p.textContent='상단 🎨 테마 목록에서 🎃 할로윈을 골라 보세요. 한 번 더 누르면 ✨ 기본 테마로 돌아오고, 옷은 그대로예요.';
   p.style.cssText='margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--ink-soft,#777);word-break:keep-all';
   var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:center';
   function close(){try{localStorage.setItem(UPDATE_KEY,UPDATE_VERSION);}catch(e){}
@@ -8423,7 +8449,7 @@ window.__v116Render=function(){
       <details class="manual-more"><summary>자세히 보기</summary><ul>
           <li>상단 <b>🎨 테마</b> 버튼은 화면 색만 바꿔요. 옷은 그대로예요. 기본 테마는 계절과 상관없는 ✨ 기본이에요.</li>
           <li><b>🎀 옷장</b>에서 옷을 누르면 바로 입혀지고, 입고 있는 옷을 다시 누르면 벗겨져요. 옷을 입혀도 화면 색은 바뀌지 않아요.</li>
-          <li>화면 색은 상단 <b>🎨 테마</b>를 눌러 ✨ 기본 · 🌸 봄 · 🍉 여름 · 🍂 가을 · ❄️ 겨울 · 🎄 크리스마스 · 🪁 설날 이모지 중 직접 골라요. 크리스마스·설날 같은 특수 테마를 한 번 더 누르면 자동으로 ✨ 기본 테마로 돌아와요.</li>
+          <li>화면 색은 상단 <b>🎨 테마</b>를 눌러 ✨ 기본 · 🌸 봄 · 🍉 여름 · 🍂 가을 · ❄️ 겨울 · 🎄 크리스마스 · 🪁 설날 · 🎃 할로윈 이모지 중 직접 골라요. 크리스마스·설날·할로윈 같은 특수 테마를 한 번 더 누르면 자동으로 ✨ 기본 테마로 돌아와요.</li>
           <li>크리스마스(12/24~25)와 설날·신정에는 해당 옷이 자동으로 고정되고, 기간이 끝나면 원래 옷으로 돌아와요. 테마 색은 그때도 고른 그대로예요.</li>
       </ul></details>
     </details>
@@ -9049,7 +9075,7 @@ body:not(:has(#appsHomeBtn)) #fab{bottom:calc(76px + env(safe-area-inset-bottom)
   function start(){
     syncSelected();syncNames();scanEmpty();syncBg();
     try{
-      new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme','data-color','data-hanbok','data-xmas','style']});
+      new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-theme','data-color','data-hanbok','data-xmas','data-halloween','style']});
       new MutationObserver(scan).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','data-color','data-wide']});
     }catch(e){}
     document.addEventListener('input',scan,true);
