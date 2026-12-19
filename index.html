@@ -8532,7 +8532,7 @@ function scanEmpty(){
     if(searchVal&&!el.querySelector('.v126-clear')){
       var btn=document.createElement('button');
       btn.type='button';btn.className='v126-clear';btn.dataset.v126='1';
-      btn.textContent='검색어 지우고 전체 보기';
+      btn.textContent='검색어 지우기';
       btn.onclick=function(){
         document.querySelectorAll('input').forEach(function(inp){
           if(isSearch(inp)&&inp.value){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
@@ -8923,22 +8923,26 @@ body:not(:has(#appsHomeBtn)) #fab{bottom:calc(76px + env(safe-area-inset-bottom)
   function scanEmpty(){
     var q='';
     document.querySelectorAll('input').forEach(function(el){if(isSearch(el)&&el.value.trim())q=el.value.trim();});
-    if(!q)return;
+    if(!q){
+      document.querySelectorAll('.v150-search-hint,.v150-search-clear,.v126-clear').forEach(function(el){el.remove();});
+      return;
+    }
     document.querySelectorAll('[class*="empty"],[class*="Empty"],[id*="empty"],[id*="Empty"]').forEach(function(el){
       if(!visible(el))return;
       var t=(el.textContent||'').trim();
-      if(!t||t.length>260||!/없|비어|empty/i.test(t))return;
+      if(!t||t.length>420||!/없|비어|empty/i.test(t))return;
       el.setAttribute('role','status');el.setAttribute('aria-live','polite');
-      if(!el.querySelector('.v150-search-hint')&&t.indexOf(q)===-1){
-        var hint=document.createElement('div');
+      var hint=el.querySelector('.v150-search-hint');
+      if(!hint){
+        hint=document.createElement('div');
         hint.className='v150-search-hint';
-        hint.textContent='\u2018'+q+'\u2019 검색 결과가 없어요. 맞춤법이나 필터를 확인해 보세요.';
         el.appendChild(hint);
       }
+      hint.textContent='\u2018'+q+'\u2019 검색 결과가 없어요. 맞춤법이나 필터를 확인해 보세요.';
       if(!el.querySelector('.v126-clear,.v150-search-clear')){
         var btn=document.createElement('button');
         btn.type='button';btn.className='v150-search-clear';
-        btn.textContent='검색어 지우고 전체 보기';
+        btn.textContent='검색어 지우기';
         btn.addEventListener('click',clearSearch);
         el.appendChild(btn);
       }
