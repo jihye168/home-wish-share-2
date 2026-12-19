@@ -1345,7 +1345,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     <div class="home-tools">
       <div class="searchbox">
         <span>🔍</span>
-        <input id="hq" type="text" placeholder="이름·브랜드·컬러·보관 위치로 찾기" aria-label="내 물건 검색">
+        <input id="hq" type="text" placeholder="이름·브랜드·컬러·보관 위치로 찾기 (공백=AND)" aria-label="내 물건 검색">
       </div>
     </div>
     <div class="filter-label">카테고리</div>
@@ -1411,7 +1411,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     <div class="wtools">
       <div class="searchbox">
         <span>🔍</span>
-        <input id="wq" type="text" placeholder="이름·메모로 찾기" aria-label="위시 검색">
+        <input id="wq" type="text" placeholder="이름·브랜드·메모로 찾기 (공백=AND)" aria-label="위시 검색">
       </div>
       <select id="wsort" class="sortsel" aria-label="정렬">
         <option value="new">최근 담은 순</option>
@@ -1435,6 +1435,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     </div>
     <div class="wstatus" id="wishStatus"></div>
 
+    <div id="wishResultCount" aria-live="polite" style="font-size:12px;opacity:.75;margin:6px 2px 0;"></div>
     <div class="wlist" id="wishList"></div>
     <div id="wishEmpty"></div>
 
@@ -3671,6 +3672,17 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     }
     if(elHomeSearch && elHomeSearch.value !== view.hq) elHomeSearch.value = view.hq;
   }
+  function searchMatchV199(hay, q){
+    var terms = String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if(!terms.length) return true;
+    var blob = String(hay || '').toLowerCase();
+    var compact = blob.replace(/[\s·\-_/()[\]{}<>#]+/g, '');
+    return terms.every(function(term){
+      var t = term.replace(/^#/, '');
+      var tc = t.replace(/[·\-_/()[\]{}<>#]+/g, '');
+      return blob.indexOf(t) >= 0 || (!!tc && compact.indexOf(tc) >= 0);
+    });
+  }
   function visibleHome(){
     var list = items.slice();
     var dups = duplicateCounts();
@@ -3691,8 +3703,8 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     var q = String(view.hq || '').trim().toLowerCase();
     if(q){
       list = list.filter(function(i){
-        var hay = [i.name, i.brand, i.character, seriesOf(i, i.category), i.detail, i.category, i.place, i.memo, i.disposition, i.subtype, (i.presets || []).join(' '), i.contents, i.compartments, zoneOf(i.zone).label].join(' ').toLowerCase();
-        return hay.indexOf(q) >= 0;
+        var hay = [i.name, i.brand, i.character, seriesOf(i, i.category), i.detail, i.category, i.place, i.memo, i.disposition, i.subtype, (i.presets || []).join(' '), i.contents, i.compartments, zoneOf(i.zone).label, STATUS_LABEL[statusOf(i)], i.price].join(' ');
+        return searchMatchV199(hay, q);
       });
     }
     if(view.htab === 'buy'){
@@ -3889,7 +3901,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     if(view.hcat === '인형·피규어' && view.hseries !== '전체') filterBits.push('시리즈 「' + (view.hseries === '__none__' ? '시리즈 없음' : view.hseries.split('|')[1]) + '」');
     if(String(view.hq || '').trim()) filterBits.push('검색 「' + String(view.hq).trim() + '」');
     elNote.classList.toggle('show', !!filterBits.length);
-    if(filterBits.length) elNoteText.textContent = filterBits.join(' · ') + '만 보고 있어요';
+    if(filterBits.length) elNoteText.textContent = filterBits.join(' · ') + '만 보고 있어요 · ' + list.length + '개';
 
     if(list.length === 0){
       var title, sub;
@@ -3902,6 +3914,9 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
       } else if(items.length === 0){
         title = '아직 담긴 물건이 없어요';
         sub = '＋ 물건 추가로 화장품, 인형·피규어, 문구류부터 하나씩 채워 보세요.';
+      } else if(String(view.hq || '').trim()){
+        title = '「' + esc(String(view.hq).trim()) + '」 검색 결과가 없어요';
+        sub = '띄어쓰기로 나눠 넣으면 모두 들어간 물건만 보여요. 카테고리·브랜드 필터가 걸려 있으면 함께 확인해 보세요.';
       } else if(filterBits.length){
         title = '조건에 맞는 물건이 없어요';
         sub = '검색어·카테고리·브랜드 필터를 해제하거나 다른 조건으로 찾아보세요.';
@@ -3986,7 +4001,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
         if(view.wseries === '__none__' ? !(skey && !seriesOf(it, it.cat)) : skey !== view.wseries) return false;
       }
       if(!q) return true;
-      return [it.name, it.brand, it.detail, it.character, seriesOf(it, it.cat), it.memo, it.reason, it.cat].join(' ').toLowerCase().indexOf(q) >= 0;
+      return searchMatchV199([it.name, it.brand, it.detail, it.character, seriesOf(it, it.cat), it.memo, it.reason, it.cat, it.status, it.price].join(' '), q);
     }).sort(function(a,b){
       if(view.sort === 'price') return (b.price - a.price) || (b.createdAt - a.createdAt);
       if(view.sort === 'interest') return (b.interest - a.interest) || (b.createdAt - a.createdAt);
@@ -4148,6 +4163,12 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     if(sel && sel.value !== view.sort) sel.value = view.sort;
 
     var list = visibleWish();
+    var wCount = document.getElementById('wishResultCount');
+    if(wCount){
+      var wqText = String(view.q || '').trim();
+      var wFiltering = !!(wqText || view.wcat !== '전체' || view.wstatus !== '전체' || view.wbrand !== '전체' || view.wchar !== '전체' || view.wseries !== '전체');
+      wCount.textContent = wFiltering ? ('전체 ' + wish.length + '개 중 ' + list.length + '개' + (wqText ? ' · 검색 「' + wqText + '」' : '')) : '';
+    }
     elWishList.innerHTML = wishGroupedHtml(list);
 
     if(list.length === 0){
@@ -4155,6 +4176,9 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
       if(wish.length === 0){
         title = '보관함이 비어 있어요';
         sub = '갖고 싶은 걸 하나 담아 두면 3일 뒤에 다시 보면서 천천히 정할 수 있어요.';
+      } else if(String(view.q || '').trim()){
+        title = '「' + esc(String(view.q).trim()) + '」 검색 결과가 없어요';
+        sub = '띄어쓰기로 나눠 넣으면 모두 들어간 위시만 보여요. 카테고리·상태 필터가 걸려 있으면 함께 확인해 보세요.';
       } else {
         title = '이 조건엔 아무것도 없어요';
         sub = '필터를 풀거나 ＋ 담기로 하나 더 담아 볼까요?';
@@ -4890,7 +4914,8 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
   });
   document.getElementById('wq').addEventListener('input', function(){
     view.q = String(this.value || '');
-    renderWish();
+    saveView();
+    clearTimeout(window.__wqT); window.__wqT = setTimeout(renderWish, 120);
   });
   document.getElementById('wsort').addEventListener('change', function(){
     view.sort = this.value;
@@ -6601,8 +6626,8 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
   }
   function mcMatchQ(it, q){
     if(!q) return true;
-    var hay = (mcBrandOf(it) + ' ' + it.name + ' ' + it.cat + ' ' + mcTone(it.tone).label).toLowerCase();
-    return hay.indexOf(q.toLowerCase()) >= 0;
+    var hay = [mcBrandOf(it), it.name, it.cat, mcTone(it.tone).label, it.detail, it.memo, it.price].join(' ');
+    return searchMatchV199(hay, q);
   }
   function renderMcList(){
     var all = mcAll();
@@ -6702,7 +6727,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
         + '</div>';
     });
         document.getElementById('mcListBody').innerHTML = any ? html
-      : (all.length ? '<div class="mc-empty">조건에 맞는 화장품이 없어요.</div>'
+      : (all.length ? '<div class="mc-empty">' + (mcListQ ? '「' + esc(mcListQ) + '」 검색 결과가 없어요. 띄어쓰기로 나눠 넣으면 모두 들어간 제품만 보여요.' : '조건에 맞는 화장품이 없어요.') + '</div>'
         : '<div class="mc-empty">아직 등록된 화장품이 없어요.<br>＋ 화장품 추가로 내 화장품을 넣어보세요.</div>');
   }
   function renderMcSaved(){
@@ -6900,7 +6925,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     });
     document.getElementById('mcq').addEventListener('input', function(){
       mcListQ = this.value.trim();
-      renderMcList();
+      clearTimeout(window.__mcqT); window.__mcqT = setTimeout(renderMcList, 120);
     });
     document.getElementById('mcViewSel').addEventListener('change', function(){
       mcListView = this.value;
