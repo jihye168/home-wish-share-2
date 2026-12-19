@@ -9181,5 +9181,33 @@ body:not(:has(#appsHomeBtn)) #fab{bottom:calc(76px + env(safe-area-inset-bottom)
   else start();
 })();
 </script>
+<style id="feedback-v177-home-style">.v177-details{margin:4px 0 10px;border:1px solid var(--line,#e8ddd0);border-radius:14px;padding:10px 12px}.v177-details>summary{font-weight:800;cursor:pointer;min-height:32px;display:flex;align-items:center}.item,.mc-card{content-visibility:auto;contain-intrinsic-size:auto 64px}</style>
+<script id="feedback-v177-home">(function(){
+ var veil=document.getElementById('veil'); if(!veil||document.getElementById('v177HomeDetails'))return;
+ var sheet=veil.querySelector('.sheet'); if(!sheet)return;
+ var zone=document.getElementById('f_zone'); var zoneField=zone?zone.closest('.field'):null;
+ var actions=sheet.querySelector('.actions'); if(!zoneField||!actions)return;
+ var details=document.createElement('details'); details.id='v177HomeDetails'; details.className='v177-details';
+ details.innerHTML='<summary>자세히 입력 (선택) · 브랜드·컬러·메모 등</summary>';
+ zoneField.after(details);
+ var node=details.nextSibling;
+ while(node&&node!==actions){var next=node.nextSibling; details.appendChild(node); node=next;}
+ function hasValues(){
+   var title=document.getElementById('sheetTitle');
+   if(title&&/수정/.test(title.textContent))return true;
+   var bag=document.getElementById('f_bag_fields'), cos=document.getElementById('f_cosmetic_fields');
+   if((bag&&!bag.classList.contains('hidden'))||(cos&&!cos.classList.contains('hidden')))return true;
+   var vals=['f_brand','f_character','f_series','f_detail','f_place','f_memo','f_bag_contents','f_bag_compartments'];
+   return vals.some(function(id){var el=document.getElementById(id);return el&&el.value&&el.value.trim();});
+ }
+ new MutationObserver(function(){if(veil.classList.contains('show'))details.open=hasValues();}).observe(veil,{attributes:true,attributeFilter:['class']});
+ var cat=document.getElementById('f_category');
+ if(cat)cat.addEventListener('change',function(){setTimeout(function(){if(hasValues())details.open=true;},0);});
+ // 위시: 이름이 먼저 보이게 사진 칸을 이름 뒤로
+ var wName=document.getElementById('w_name');
+ if(wName){var nameField=wName.closest('.field'); var photo=document.getElementById('wPhotoPrev');
+   if(nameField&&photo){var photoField=photo.closest('.field'); if(photoField&&photoField!==nameField)nameField.after(photoField);}}
+})();</script>
+<script id="feedback-v177-persist">(function(){try{if(navigator.storage&&navigator.storage.persist&&!sessionStorage.getItem('v177_persist_asked')){sessionStorage.setItem('v177_persist_asked','1');navigator.storage.persist().catch(function(){});}}catch(e){}})();</script>
 </body>
 </html>
