@@ -1221,6 +1221,25 @@ mark.hl{background:#FEE500;color:inherit;border-radius:3px;padding:0 2px}
 /* v151-11 중복 경고 여백 단계 */
 .dup-warn{margin-top:var(--sp-1);padding:var(--sp-1) var(--sp-2);font-size:var(--fs-note)}
 </style>
+<style id="home-card-compact-v161">
+/* v161: 물건·위시 카드가 너무 길어 높이 축소. 안내 문구 줄 제거, 패딩·간격 축소.
+   긴 이름(nowrap)이 그리드 최소 너비를 밀어 오른쪽으로 넘치던 것도 함께 수정. */
+.wrap ul.list,.wrap .wlist{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+@media (min-width:620px){.wrap ul.list,.wrap .wlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+.wrap ul.list>li.item,.wrap .wlist>.wcard{min-width:0;max-width:100%;box-sizing:border-box;
+  margin-bottom:0!important;padding:9px 12px!important}
+.wrap ul.list>li.item.expanded,.wrap .wlist>.wcard.expanded{padding:11px 12px!important}
+.wrap ul.list>li.item .row1{align-items:center;gap:9px;min-width:0}
+.wrap ul.list>li.item .zone-tag{width:34px;height:34px;border-radius:10px;font-size:17px}
+.wrap ul.list>li.item .itxt{min-width:0;overflow:hidden}
+.wrap ul.list>li.item .iname{font-size:15px!important;line-height:1.25;margin:0}
+.wrap .wlist>.wcard{align-items:center;gap:10px}
+.wrap .wlist>.wcard .wthumb{width:44px!important;height:44px!important;border-radius:11px!important;font-size:20px!important}
+.wrap .wlist>.wcard .wbody{min-width:0;overflow:hidden}
+.wrap .wlist>.wcard .wname{font-size:15px!important;line-height:1.25;margin:0}
+.wrap .wlist>.wcard .wprice{margin-top:2px}
+.wrap ul.list>li.item .card-more-hint,.wrap .wlist>.wcard .card-more-hint{display:none!important}
+</style>
 </head>
 <body data-theme="usagi" data-season="winter">
 <div class="wrap">
