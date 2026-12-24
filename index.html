@@ -839,7 +839,7 @@ document.documentElement.style.setProperty('--pre-bg',bg);
   .mode-btn{gap:7px; padding:10px 8px 16px;}
   .mode-emoji{width:30px; height:30px; font-size:16px; border-radius:10px;}
   .mode-txt b{font-size:13px;}
-  .mc-subtabs{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0 10px; padding:4px;
+  .mc-subtabs{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:14px 0 10px; padding:4px;
     background:var(--paper-2); border:1px solid var(--line); border-radius:16px;}
   .mc-subtab{appearance:none; cursor:pointer; font:inherit; font-size:12px; font-weight:600;
     color:var(--ink-soft); background:transparent; border:0; border-radius:12px; padding:9px 1px;
@@ -1459,7 +1459,6 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
       <button class="mc-subtab" data-mcsub="list" type="button">💄 화장대 목록</button>
       <button class="mc-subtab" data-mcsub="saved" type="button">💖 저장한 조합</button>
       <button class="mc-subtab" data-mcsub="yt" type="button">📺 유튜버 조합</button>
-      <button class="mc-subtab" data-mcsub="beauty" type="button">💄 뷰티 진단</button>
     </div>
 
     <div id="mcComboView">
@@ -1499,34 +1498,6 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     <div id="mcSavedView" class="hidden">
       <div id="mcSavedBody"></div>
     </div>
-
-    <div id="mcBeautyView" class="hidden">
-      <div class="card" style="padding:16px">
-        <b>💄 뷰티 진단 &amp; 룩북</b>
-        <p style="font-size:13px;opacity:.8">봄웜 페일·라이트 (차선 여쿨라) · 뉴트럴 라이트 19~21호 · 계란형·긴 타원형 · 속쌍·동글아담 가로 확장형 · 중·하안부 여백 분산형</p>
-        <p style="font-size:13px">화장품 기록은 💄 화장대 목록 하나만 써요. 여기서는 진단과 루틴만 봐요.</p>
-        <h4>📐 부위별 분석</h4>
-        <ul style="font-size:14px;line-height:1.7">
-          <li>얼굴형: 긴 타원형 · 매끈한 윤곽</li>
-          <li>눈·눈썹: 속쌍 · 동글아담 (가로 확장형)</li>
-          <li>코: 가늘고 부드러운 콧대</li>
-          <li>입술·인중: 짧은~보통 인중 · 균형 입술</li>
-          <li>피부: 봄웜 페일·라이트 (차선 여쿨라 · 뉴트럴 라이트)</li>
-        </ul>
-        <h4>💄 오늘의 루틴 5단계</h4>
-        <ol style="font-size:14px;line-height:1.7">
-          <li>맑고 얇은 베이스 + 모공 정리</li>
-          <li>눈썹 톤 빼기 &amp; 대칭 맞추기</li>
-          <li>속눈썹 컬링 + 애교살 가로 확장</li>
-          <li>눈 아래 가로 치크 + 최소 코 쉐딩</li>
-          <li>오버립 없이 입꼬리 &amp; 중앙 글로스</li>
-        </ol>
-        <h4>🧴 홈케어</h4>
-        <p style="font-size:14px;line-height:1.7">아침 3분 · 저녁 체크리스트와 4주 계획은 노션 뷰티 진단 페이지 기준으로 따라가요. 아직 없는 것: 선크림 · 약산성 클렌저 · 토너 · 나이아신아마이드 세럼 · BHA 각질 케어 · 아이크림</p>
-        <p style="font-size:12px;opacity:.7">민낯·메이크업 비교 사진은 아직 안 넣었어요. 사진 주시면 여기에 비교 슬라이더로 넣을게요.</p>
-      </div>
-    </div>
-
     <div id="mcYtView" class="hidden">
       <div class="mc-anchor-row" style="margin-bottom:10px">
         <button class="mc-anchor-btn" id="mcYtAddBtn" type="button">＋ 조합 추가</button>
@@ -6304,7 +6275,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     mcSaved = mcLoadPrefixed('share2_homeinv_mc_saved_').filter(function(o){ return o.id && Array.isArray(o.items); });
     mcSaved.sort(function(a,b){ return (Number(b.createdAt)||0) - (Number(a.createdAt)||0); });
     var sub = ssGet('share2_homeinv_mc_sub');
-    if(sub === 'combo' || sub === 'list' || sub === 'saved' || sub === 'yt' || sub === 'beauty') mcSub = sub;
+    if(sub === 'combo' || sub === 'list' || sub === 'saved' || sub === 'yt') mcSub = sub;
     mcYt = mcLoadPrefixed('share2_homeinv_mc_yt_').filter(function(o){ return o.id && o.title && Array.isArray(o.items); });
     mcYt.sort(function(a,b){ return (Number(b.createdAt)||0) - (Number(a.createdAt)||0); });
     var mood = ssGet('share2_homeinv_mc_mood');
@@ -6570,7 +6541,6 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     document.getElementById('mcListView').classList.toggle('hidden', mcSub !== 'list');
     document.getElementById('mcSavedView').classList.toggle('hidden', mcSub !== 'saved');
     document.getElementById('mcYtView').classList.toggle('hidden', mcSub !== 'yt');
-    document.getElementById('mcBeautyView').classList.toggle('hidden', mcSub !== 'beauty');
     setTxt('fabLabel', view.mode === 'mc' && mcSub === 'yt' ? '＋ 조합 추가' : (view.mode === 'mc' ? '＋ 화장품 추가' : document.getElementById('fabLabel').textContent));
     if(mcSub === 'combo') renderMcCombo();
     else if(mcSub === 'list') renderMcList();
