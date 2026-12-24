@@ -1301,13 +1301,19 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
 
 
   <section class="guide-card hidden" id="guideCard" aria-label="첫 방문 안내">
-    <b>처음 오셨어요? 🐰 물건 추가부터 시작해 보세요</b>
-    <p>아래 ＋ 버튼으로 내 물건을 담아 보세요. 내 방·위시·화장대·저장 조합까지 샘플 63개를 먼저 넣어 보셔도 돼요. 필요 없으면 바로 지우실 수 있어요.</p>
-      <p>📱 홈 화면에 추가하면 앱처럼 열려요. 아이폰은 사파리 공유 버튼 → 홈 화면에 추가, 안드로이드는 크롬 점 세 개(⋮) → 홈 화면에 추가예요.</p>
+    <b>처음 오셨어요? 🐰</b>
+    <p>물건 하나만 넣어 보세요. 이름만 써도 저장돼요.</p>
     <div class="guide-acts">
-      <button class="primary" id="guideSampleBtn" type="button">샘플 63개 넣어보기</button>
+      <button class="primary" id="guideFirstBtn" type="button">첫 물건 넣기</button>
+      <button id="guideSampleBtn" type="button">샘플 구경하기</button>
       <button id="guideCloseBtn" type="button" aria-label="안내 닫기">닫기</button>
     </div>
+    <p style="font-size:12px;opacity:.75">샘플은 이름 앞에 (샘플)이 붙어요. 내 기록과 섞이지 않아요.</p>
+  </section>
+  <section class="guide-card hidden" id="homeGuideCard" aria-label="홈 화면 안내">
+    <b>저장했어요 🐰</b>
+    <p>홈 화면에 추가하면 앱처럼 바로 열려요.<br>📱 아이폰: 사파리 공유 버튼 → 홈 화면에 추가<br>🤖 안드로이드: 크롬 점 세 개(⋮) → 홈 화면에 추가</p>
+    <div class="guide-acts"><button id="homeGuideCloseBtn" type="button">알겠어요</button></div>
   </section>
 
   <div class="dup-tools" id="dupTools">
@@ -3494,6 +3500,17 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
     if(moveBtn) moveBtn.addEventListener('click', bulkMoveWish);
     var exitBtn = document.getElementById('selExitBtn');
     if(exitBtn) exitBtn.addEventListener('click', function(){ exitSelect(); render(); });
+    var firstBtn = document.getElementById('guideFirstBtn');
+    if(firstBtn) firstBtn.addEventListener('click', function(){ openHomeForm(null); });
+    var homeGuideClose = document.getElementById('homeGuideCloseBtn');
+    if(homeGuideClose) homeGuideClose.addEventListener('click', function(){
+      try{ localStorage.setItem('share2_home_guide_seen','1'); }catch(e){}
+      var c=document.getElementById('homeGuideCard'); if(c) c.classList.add('hidden');
+    });
+    window.__showHomeGuide = function(){
+      try{ if(localStorage.getItem('share2_home_guide_seen')==='1') return; }catch(e){}
+      var c=document.getElementById('homeGuideCard'); if(c) c.classList.remove('hidden');
+    };
     var sampleBtn = document.getElementById('guideSampleBtn');
     if(sampleBtn) sampleBtn.addEventListener('click', addGuideSamples);
     var guideClose = document.getElementById('guideCloseBtn');
@@ -4837,6 +4854,7 @@ mark.hl{background:var(--coral-soft);color:var(--ink);border-radius:3px;padding:
       view.htab = payload.disposition !== '유지' ? 'cleanup' : 'items';
       saveView();
       toast('추가했어요 🧺');
+      if(window.__showHomeGuide) setTimeout(window.__showHomeGuide, 600);
     }
     closeHomeForm();
     render();
