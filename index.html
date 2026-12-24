@@ -8526,7 +8526,7 @@ if(btn)btn.addEventListener('click',function(){
  
 var seen=null;
 try{seen=localStorage.getItem(SEEN_KEY);}catch(e){}
-if(!seen)setTimeout(function(){try{localStorage.setItem(SEEN_KEY,'1');}catch(e){}open();},700);
+/* 첫 방문 자동 팝업 없음: 설명서는 설정에서, 홈 안내는 첫 저장 뒤에 */
 })();
 </script>
 
